@@ -141,7 +141,6 @@ window.MELI_EMAILJS_CONFIG = {
   publicKey: "",
   serviceId: "",
   templateId: "",
-  toEmail: "melojeda031@gmail.com"
 };
 </script>
 </head>
@@ -400,7 +399,6 @@ async function sendMeliBookingEmail(details){
   return false;
  }
  const templateParams={
-  to_email:config.toEmail||"melojeda031@gmail.com",
   booking_code:details.bookingCode,
   client_name:details.name,
   client_phone:details.phone,

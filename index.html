@@ -134,6 +134,16 @@
 .extra-hint{margin:-7px 0 13px;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:680px){.extra-options{grid-template-columns:1fr}}
 </style>
+<!-- EmailJS: notificaciones de nuevas reservas -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+<script>
+window.MELI_EMAILJS_CONFIG = {
+  publicKey: "",
+  serviceId: "",
+  templateId: "",
+  toEmail: "melojeda031@gmail.com"
+};
+</script>
 </head>
 <body>
 <div class="shell">
@@ -383,6 +393,36 @@ function updateSummary(){
  put("sumTime",selectedTime||"Elegí un horario");put("sumLocation",selectedLocation);
  const notice=document.getElementById("homeVisitNotice");if(notice)notice.style.display=selectedLocation==="A domicilio"?"block":"none";
 }
+async function sendMeliBookingEmail(details){
+ const config=window.MELI_EMAILJS_CONFIG||{};
+ if(!window.emailjs||!config.publicKey||!config.serviceId||!config.templateId){
+  console.warn("EmailJS todavía no está configurado. La reserva se guardó correctamente, pero no se envió el correo.");
+  return false;
+ }
+ const templateParams={
+  to_email:config.toEmail||"melojeda031@gmail.com",
+  booking_code:details.bookingCode,
+  client_name:details.name,
+  client_phone:details.phone,
+  service:details.chosenLabel,
+  extras:details.extrasLabel,
+  base_price:money(details.basePrice),
+  total_price:money(details.price),
+  deposit:money(details.deposit),
+  booking_date:details.dateLabel,
+  booking_time:details.time,
+  location:details.location,
+  notes:details.notes||"Sin observaciones"
+ };
+ try{
+  await window.emailjs.send(config.serviceId,config.templateId,templateParams,{publicKey:config.publicKey});
+  console.info("Notificación de turno enviada por EmailJS:",details.bookingCode);
+  return true;
+ }catch(error){
+  console.error("EmailJS no pudo enviar la notificación:",error?.text||error);
+  return false;
+ }
+}
 async function submitBooking(){
  if(bookingSubmitting||bookingCreated)return;
  const name=document.getElementById("clientName")?.value.trim()||"";
@@ -432,6 +472,11 @@ async function submitBooking(){
   if(!bookingCode)throw new Error("La base de datos no devolvió el código de solicitud.");
   bookingCreated=true;
   saveBookingState();
+  // El correo es una notificación secundaria: nunca debe impedir la reserva ni WhatsApp.
+  void sendMeliBookingEmail({
+   bookingCode,name,phone,chosenLabel,extrasLabel,basePrice,price,deposit,
+   dateLabel,time:selectedTime,location,notes
+  });
   const message=[
    "💅 *Solicitud de turno · Meli Nails*",
    "",

@@ -133,6 +133,13 @@
 .extra-option-price{flex:none;color:#905a68;font:700 12px var(--display)}
 .extra-hint{margin:-7px 0 13px;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:680px){.extra-options{grid-template-columns:1fr}}
+
+/* Transiciones suaves: solo movimiento y opacidad, sin alterar el diseño. */
+.mn-reveal{opacity:0;transform:translate3d(0,16px,0);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+.mn-reveal.mn-visible{opacity:1;transform:translate3d(0,0,0)}
+.mn-reveal.mn-delay-1{transition-delay:.08s}.mn-reveal.mn-delay-2{transition-delay:.16s}.mn-reveal.mn-delay-3{transition-delay:.24s}
+.btn,.icon-btn,.filter,.option,.design-pick,.date,.time,.nav-item,.heart,.month-btn{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+@media(prefers-reduced-motion:reduce){.mn-reveal{opacity:1;transform:none;transition:none;will-change:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
@@ -639,6 +646,24 @@ document.querySelectorAll(".photo-art").forEach(img=>{
   renderHomeServices();renderGallery("homeGallery",[0,1,2]);renderGallery("profileGallery",[1,2,0]);
   renderCatalog();renderBooking();updateSummary();syncBookingButton();
  }catch(error){setCatalogError(error);}
+})();
+
+/* Animaciones de aparición al entrar en pantalla. Los elementos nuevos también se animan. */
+(()=>{
+ const selectors='.hero-copy,.hero-picture,.section,.service-line,.look,.about-band,.quote,.page-intro,.catalog-card,.booking-card,.booking-aside,.profile-hero,.profile-copy';
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('mn-visible');observer.unobserve(entry.target)}
+ }),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+ const prepare=root=>{
+  if(root.nodeType!==1)return;
+  const nodes=[];if(root.matches?.(selectors))nodes.push(root);
+  root.querySelectorAll?.(selectors).forEach(node=>nodes.push(node));
+  nodes.forEach((node,index)=>{if(node.classList.contains('mn-reveal'))return;node.classList.add('mn-reveal');if(node.matches('.service-line,.look,.catalog-card'))node.classList.add('mn-delay-'+((index%3)+1));observer.observe(node)});
+ };
+ prepare(document.documentElement);
+ new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(prepare))).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 

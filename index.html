@@ -577,7 +577,7 @@ const remoteNailPhotos={
  nude:"https://images.unsplash.com/photo-1680540441735-2cdc020037c8?auto=format&fit=crop&w=900&q=85",
  cherry:"https://images.unsplash.com/photo-1754799670410-b282791342c3?auto=format&fit=crop&w=900&q=85"
 };
-Object.assign(PHOTO_DATA,remoteNailPhotos);
+Object.assign(PHOTO_DATA,{...remoteNailPhotos,hero:embeddedPhotoFallback.hero});
 document.getElementById("heroPhoto").src=PHOTO_DATA.hero;
 document.getElementById("profilePhoto").src=PHOTO_DATA.hero;
 renderGallery("homeGallery",[0,2,3]);

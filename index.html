@@ -564,20 +564,19 @@ function closeModal(){document.getElementById("modal").classList.remove("open")}
 function showToast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400)}
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-document.getElementById("heroPhoto").src=PHOTO_DATA.hero;document.getElementById("profilePhoto").src=PHOTO_DATA.hero;
 renderHomeServices();renderGallery("homeGallery",[0,2,3]);renderGallery("profileGallery",[1,4,6]);renderCatalog();renderBooking();
 </script>
 <script>
 // Fotos de Unsplash (licencia Unsplash; las imágenes se cargan desde la web).
 const embeddedPhotoFallback={...PHOTO_DATA};
 const remoteNailPhotos={
- hero:"https://raw.githubusercontent.com/meli-nails/Argentina/main/IMG-20261124-WA0040.jpg",
+ hero:"./assets/meli-nails-hero.jpg",
  french:"https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&fit=crop&w=900&q=85",
  pink:"https://images.unsplash.com/photo-1727199433231-346fd8101839?auto=format&fit=crop&w=900&q=85",
  nude:"https://images.unsplash.com/photo-1680540441735-2cdc020037c8?auto=format&fit=crop&w=900&q=85",
  cherry:"https://images.unsplash.com/photo-1754799670410-b282791342c3?auto=format&fit=crop&w=900&q=85"
 };
-Object.assign(PHOTO_DATA,{...remoteNailPhotos,hero:embeddedPhotoFallback.hero});
+Object.assign(PHOTO_DATA,remoteNailPhotos);
 document.getElementById("heroPhoto").src=PHOTO_DATA.hero;
 document.getElementById("profilePhoto").src=PHOTO_DATA.hero;
 renderGallery("homeGallery",[0,2,3]);
@@ -585,6 +584,7 @@ renderGallery("profileGallery",[1,4,6]);
 renderCatalog();
 renderBooking();
 document.querySelectorAll(".photo-art").forEach(img=>{
+ if(img.id==="heroPhoto"||img.id==="profilePhoto")return;
  const tone=Object.keys(remoteNailPhotos).find(key=>img.src.startsWith(remoteNailPhotos[key]));
  if(tone)img.addEventListener("error",()=>{img.src=embeddedPhotoFallback[tone]||embeddedPhotoFallback.hero},{once:true});
 });

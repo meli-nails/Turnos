@@ -242,6 +242,21 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
  .about-bottle{width:130px;height:175px}
 }
 
+
+/* Reducción visible de las imágenes de texto y botones del inicio */
+.hero-ritual{width:min(100%,340px)!important}
+.hero-copy-art{width:min(100%,370px)!important;max-height:76px!important}
+.social-prompt img{width:min(100%,295px)!important}
+.image-cta img{width:min(100%,210px)!important}
+.image-cta-small img{width:min(100%,210px)!important}
+@media(max-width:680px){
+ .hero-ritual{width:min(88vw,330px)!important}
+ .hero-copy-art{width:min(88vw,345px)!important;max-height:72px!important}
+ .social-prompt img{width:min(82vw,275px)!important}
+ .image-cta img{width:min(68vw,205px)!important}
+ .image-cta-small img{width:min(68vw,205px)!important}
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
@@ -791,17 +806,3 @@ document.querySelectorAll(".photo-art").forEach(img=>{
 
 </body>
 </html>
-
-/* Ajuste fino de tamaño de las piezas gráficas del inicio */
-.hero-ritual{width:min(100%,330px)}
-.hero-copy-art{width:min(100%,355px)}
-.image-cta img{width:min(100%,205px)}
-.image-cta-small img{width:min(100%,215px)}
-.social-prompt img{width:min(100%,280px)}
-@media(max-width:680px){
- .hero-ritual{width:min(100%,330px)}
- .hero-copy-art{width:min(100%,355px)}
- .image-cta img{width:min(72vw,205px)}
- .image-cta-small img{width:min(72vw,215px)}
- .social-prompt img{width:min(100%,275px)}
-}

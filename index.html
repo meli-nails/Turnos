@@ -194,6 +194,26 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
 }
 @media(max-width:390px){.hero-title{font-size:68px}.about-bottle{height:125px}}
 
+
+/* Ajuste final: los PNG de marca sustituyen los encabezados de texto */
+.asset-heading{display:block;width:100%;max-width:100%;height:auto;object-fit:contain;object-position:left center}
+.hero-ritual{width:min(100%,430px);margin:0 0 10px}
+.hero-copy-art{width:min(100%,460px);max-height:none;height:auto;margin:0 0 22px}
+.section-heading{width:min(100%,100%)}
+.service-heading{width:min(100%,520px)}
+.gallery-heading{width:min(100%,520px)}
+.experience-heading{width:min(100%,520px)}
+.next-visit-heading{width:min(100%,520px)}
+.about-visual{display:block;width:100%;min-width:0}
+.about-heading{display:block;width:min(100%,100%);height:auto}
+@media(max-width:680px){
+ .hero-ritual{width:min(100%,430px);margin:0 auto 10px}
+ .hero-copy-art{width:100%;max-height:none;margin:0 auto 18px}
+ .section-heading,.service-heading,.gallery-heading,.experience-heading,.next-visit-heading{width:100%;margin-inline:0}
+ .about-visual{width:100%}
+ .about-heading{width:100%}
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
@@ -222,7 +242,7 @@ window.MELI_EMAILJS_CONFIG = {
   </div>
   <div class="section"><div class="section-head"><div><img class="asset-heading section-heading service-heading" src="./assets/Polish_20261210_123906450.png" alt="Cuidado con intención · Un servicio a tu medida"></div><button type="button" class="btn ghost small" onclick="go('booking')">Ver servicios</button></div>  <div class="service-strip" id="homeServiceStrip" aria-live="polite"></div></div>
   <div class="section"><div class="section-head"><div><img class="asset-heading section-heading gallery-heading" src="./assets/Polish_20261210_124336415.png" alt="Inspirate · Diseños para guardar"></div><button type="button" class="btn ghost small" onclick="go('catalog')">Ver catálogo</button></div><div class="gallery" id="homeGallery"></div></div><div class="social-prompt"><img src="./assets/Polish_20261210_135124513.png" alt="Seguinos en Instagram"></div>
-  <div class="about-band"><div class="about-visual"><img class="asset-heading about-heading" src="./assets/Polish_20261210_134316313.png" alt="Hola, soy Meli. Hago uñas con amor."><img class="about-bottle" src="./assets/Polish_20261210_133540735.png" alt="Esmalte rosa Meli Nails"></div><p>Me encanta transformar una idea chiquita en algo que te haga sonreír cada vez que mirás tus manos. Acá no hay apuro: elegimos juntas, charlamos y cuidamos cada detalle.<br><br><button type="button" class="btn secondary small" onclick="go('profile')">Conoceme un poquito</button></p></div>
+  <div class="about-band"><div class="about-visual"><img class="asset-heading about-heading" src="./assets/Polish_20261210_134316313.png?v=2" alt="Hola, soy Meli. Hago uñas con amor."></div><p>Me encanta transformar una idea chiquita en algo que te haga sonreír cada vez que mirás tus manos. Acá no hay apuro: elegimos juntas, charlamos y cuidamos cada detalle.<br><br><button type="button" class="btn secondary small" onclick="go('profile')">Conoceme un poquito</button></p></div>
   <div class="section"><div class="section-head"><div><img class="asset-heading section-heading experience-heading" src="./assets/Polish_20261210_135002044.png" alt="La experiencia · Un espacio para vos"></div></div><div class="quote">Cada turno es un espacio para elegir juntas, cuidar cada detalle y encontrar un diseño que vaya con vos.<small>LA FILOSOFÍA DE MELI NAILS</small></div></div>
   <div class="section booking-invitation" style="padding-top:10px"><div class="section-head"><div><img class="asset-heading next-visit-heading" src="./assets/Polish_20261210_132726983.png" alt="Nos encontramos · Tu próximo ratito empieza acá"></div><button type="button" class="image-cta image-cta-small" onclick="go('booking')" aria-label="Reservar mi turno"><img src="./assets/Polish_20261210_123332305.png" alt="Reservar mi turno"></button></div><p style="color:var(--muted);font-size:12px">Elegí una fecha futura y consultá los horarios disponibles en tiempo real.</p></div>
 </section>

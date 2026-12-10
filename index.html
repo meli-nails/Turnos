@@ -220,7 +220,28 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
 .about-heading{width:min(100%,310px);flex:1 1 auto}
 .about-bottle{display:block;width:clamp(72px,10vw,124px);height:clamp(125px,18vw,180px);object-fit:contain;object-position:center;flex:0 0 auto}
 @media(max-width:680px){.about-visual{gap:5px}.about-heading{width:68%;flex:1 1 68%}.about-bottle{width:27%;height:clamp(115px,34vw,155px)}}
-\n</style>
+\n
+/* Ajustes solicitados: escala de piezas gráficas del inicio */
+.hero-ritual{width:min(100%,360px)}
+.hero-copy-art{width:min(100%,390px)}
+.image-cta img{width:min(100%,225px)}
+.social-prompt img{width:min(100%,310px)}
+.about-visual{position:relative;min-height:210px;overflow:visible}
+.about-heading{position:relative;z-index:1;width:min(100%,290px);flex:1 1 auto}
+.about-bottle{position:absolute;z-index:0;right:-38px;bottom:-22px;width:clamp(145px,16vw,185px);height:230px;object-fit:contain;object-position:right bottom;opacity:.98}
+@media(max-width:680px){
+ .hero-ritual{width:min(100%,360px)}
+ .hero-copy-art{width:min(100%,390px)}
+ .image-cta img{width:min(72vw,225px)}
+ .social-prompt img{width:min(100%,300px)}
+ .about-visual{min-height:175px;gap:0}
+ .about-heading{width:78%;flex:1 1 78%}
+ .about-bottle{right:-18px;bottom:-18px;width:clamp(130px,38vw,155px);height:195px}
+}
+@media(max-width:390px){
+ .about-bottle{width:130px;height:175px}
+}
+</style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 <script>

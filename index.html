@@ -257,6 +257,22 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
  .image-cta-small img{width:min(68vw,205px)!important}
 }
 
+
+/* Centrado y reducción sutil de los textos gráficos del hero */
+.hero-ritual,
+.hero-copy-art{
+  display:block!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  object-position:center!important;
+}
+.hero-ritual{width:min(100%,330px)!important}
+.hero-copy-art{width:min(100%,360px)!important}
+@media(max-width:680px){
+  .hero-ritual{width:min(88vw,320px)!important}
+  .hero-copy-art{width:min(88vw,335px)!important}
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

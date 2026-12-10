@@ -25,7 +25,7 @@
 .hero-picture .photo-art{object-position:center 46%}
 .confirmation-photo{height:178px;border-radius:12px;overflow:hidden;position:relative;margin:-3px -3px 15px;background:#ead4d0}
 .confirmation-photo .photo-art{object-position:center 43%}
-@media(max-width:680px){.hero{align-items:center;text-align:center}.hero-copy{width:100%;display:flex;flex-direction:column;align-items:center}.hero h1{font-size:78px;margin:15px 0 16px}.hero h1 span{margin-left:0}.hero-text{max-width:310px}.hero-buttons{justify-content:center}.hero-note{justify-content:center;margin-top:20px}.hero-picture{width:calc(100% - 10px);height:355px;min-height:355px}.catalog-img{height:205px}.booking-card{margin:8px 0}.week span{font-size:10px;padding:9px 0}.dates{gap:5px}.date{font-size:12px}.times{grid-template-columns:repeat(3,minmax(72px,1fr))}.time{padding:12px 5px}}
+@media(max-width:680px){.hero{align-items:center;text-align:center}.hero-copy{width:100%;display:flex;flex-direction:column;align-items:center}.hero-logo{width:min(82%,290px);max-height:130px;margin:15px 0 16px;object-position:center}.hero-text{max-width:310px}.hero-buttons{justify-content:center}.hero-note{justify-content:center;margin-top:20px}.hero-picture{width:calc(100% - 10px);height:355px;min-height:355px}.catalog-img{height:205px}.booking-card{margin:8px 0}.week span{font-size:10px;padding:9px 0}.dates{gap:5px}.date{font-size:12px}.times{grid-template-columns:repeat(3,minmax(72px,1fr))}.time{padding:12px 5px}}
 /* Presentación móvil inspirada en las pantallas de referencia */
 @media(max-width:680px){
  :root{--paper:#fff7f6;--blush:#faeeee;--rose:#d66f89;--rose-deep:#a84d66;--line:#eddcdf;--ink:#2e2426}
@@ -151,11 +151,11 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
 .brand-image{display:block;width:118px;height:62px;object-fit:contain;object-position:center}
 .asset-heading{display:block;max-width:100%;height:auto;object-fit:contain;object-position:left center}
 .hero-ritual{width:min(100%,390px);height:auto;margin:0 0 8px}
-.hero-title{font:400 clamp(58px,7vw,92px)/.82 var(--script);color:#8f455b;margin:8px 0 18px;letter-spacing:-2px}
+.hero-logo{display:block;width:min(100%,310px);max-height:145px;height:auto;object-fit:contain;object-position:left center;margin:8px 0 18px}
 .hero-copy-art{display:block;width:min(100%,420px);height:auto;max-height:90px;object-fit:contain;object-position:left center;margin:0 0 23px}
 .image-cta{display:inline-flex;align-items:center;justify-content:center;border:0;padding:0;background:transparent;box-shadow:none;cursor:pointer;transition:transform .2s;line-height:0}
 .image-cta:hover{transform:translateY(-2px) scale(1.015)}
-.image-cta img{display:block;width:min(100%,255px);height:auto;object-fit:contain}
+.image-cta img{display:block;width:min(100%,275px);height:auto;object-fit:contain}
 .image-cta-small img{width:min(100%,215px)}
 .section-heading{width:min(100%,460px)}
 .service-heading{width:min(100%,490px)}
@@ -302,7 +302,7 @@ window.MELI_EMAILJS_CONFIG = {
 <main class="main">
 <section class="view active" id="view-home">
   <div class="hero">
-    <div class="hero-copy"><img class="asset-heading hero-ritual" src="https://raw.githubusercontent.com/meli-nails/Turnos/main/assets/un-pequeno-ritual-solo-para-vos.png" alt="Un pequeño ritual, solo para vos"><h1 class="hero-title">Meli <span>Nails</span></h1><img class="hero-copy-art" src="./assets/unas-que-cuentan-tu-historia.png" alt="Uñas que cuentan tu historia. Un espacio cálido, detalles hechos a mano y ese ratito que te merecés."><div class="hero-buttons"><button type="button" class="image-cta" onclick="go('booking')" aria-label="Reservar mi turno"><img src="https://raw.githubusercontent.com/meli-nails/Turnos/main/assets/reservar-mi-turno.png" alt="Reservar mi turno"></button><button type="button" class="btn secondary" onclick="go('catalog')">Explorar diseños</button></div><div class="hero-note"><span class="stars">✦</span><span>Atención personalizada · turnos online</span></div></div>
+    <div class="hero-copy"><img class="asset-heading hero-ritual" src="https://raw.githubusercontent.com/meli-nails/Turnos/main/assets/un-pequeno-ritual-solo-para-vos.png" alt="Un pequeño ritual, solo para vos"><img class="hero-logo" src="./assets/logo-meli-nails.png" alt="Meli Nails"><img class="hero-copy-art" src="./assets/unas-que-cuentan-tu-historia.png" alt="Uñas que cuentan tu historia. Un espacio cálido, detalles hechos a mano y ese ratito que te merecés."><div class="hero-buttons"><button type="button" class="image-cta" onclick="go('booking')" aria-label="Reservar mi turno"><img src="https://raw.githubusercontent.com/meli-nails/Turnos/main/assets/reservar-mi-turno.png" alt="Reservar mi turno"></button><button type="button" class="btn secondary" onclick="go('catalog')">Explorar diseños</button></div><div class="hero-note"><span class="stars">✦</span><span>Atención personalizada · turnos online</span></div></div>
     <div class="hero-picture"><img class="photo-art" id="heroPhoto" alt="Manicura francesa rosa delicada" fetchpriority="high"><div class="hero-stamp">tu momento<small>BEAUTY STUDIO</small></div></div>
   </div>
   <div class="section"><div class="section-head"><div><img class="asset-heading section-heading service-heading" src="./assets/servicios-un-servicio-a-tu-medida.png" alt="Cuidado con intención · Un servicio a tu medida"></div><button type="button" class="btn ghost small" onclick="go('booking')">Ver servicios</button></div>  <div class="service-strip" id="homeServiceStrip" aria-live="polite"></div></div>
@@ -702,7 +702,7 @@ renderHomeServices();renderGallery("homeGallery",[0,2,3]);renderGallery("profile
 // Fotos de Unsplash (licencia Unsplash; las imágenes se cargan desde la web).
 const embeddedPhotoFallback={...PHOTO_DATA};
 const remoteNailPhotos={
- hero:"./assets/foto-principal-manicura.png",
+ hero:"./assets/foto-portada-anterior.jpg",
  french:"https://images.unsplash.com/photo-1762373349045-c2decd4ec3f3?auto=format&fit=crop&w=900&q=85",
  pink:"https://images.unsplash.com/photo-1727199433231-346fd8101839?auto=format&fit=crop&w=900&q=85",
  nude:"https://images.unsplash.com/photo-1680540441735-2cdc020037c8?auto=format&fit=crop&w=900&q=85",

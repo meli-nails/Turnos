@@ -356,6 +356,29 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   .about-heading{transform:scale(.96);transform-origin:left center}
 }
 
+
+
+/* Correcciones de composición móvil del hero y encabezado */
+.shell{overflow:visible}
+.topbar{position:sticky;top:0;z-index:100}
+@media(max-width:680px){
+  body{overflow-x:hidden}
+  .main{padding-left:14px;padding-right:14px}
+  .hero{width:100%;padding:12px 0 24px;gap:0;align-items:stretch}
+  .hero-picture{width:100%;height:auto;min-height:0;aspect-ratio:1.08/1;margin:0 0 18px;border-radius:28px;overflow:hidden}
+  .hero-picture .photo-art{width:100%;height:100%;object-fit:contain;object-position:center 42%;background:#38232c}
+  .hero-stamp{right:10px;bottom:12px;width:68px;height:68px;font-size:19px}
+  .hero-stamp small{font-size:5px}
+  .hero-copy{width:100%;max-width:none;min-height:0;margin:0;padding:8px 4px 12px;align-items:flex-start;text-align:left;background:none}
+  .hero-ritual,.hero-copy-art{margin-left:0!important;margin-right:0!important;object-position:left center!important}
+  .hero-ritual{width:min(88vw,320px)!important;margin-top:8px!important;margin-bottom:14px!important}
+  .hero-logo{width:min(78vw,260px)!important;max-height:105px!important;margin:8px 0 12px!important;align-self:flex-start}
+  .hero-copy-art{width:min(88vw,335px)!important;max-height:none!important;margin-bottom:16px!important}
+  .hero-buttons{justify-content:flex-start;width:100%;gap:9px}
+  .image-cta{max-width:70%;padding:0}
+  .image-cta img{width:min(66vw,205px)!important;height:auto}
+  .hero-note{justify-content:flex-start;margin-top:14px}
+}
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
@@ -927,26 +950,3 @@ document.querySelectorAll(".photo-art").forEach(img=>{
 
 </body>
 </html>
-
-
-/* Correcciones de composición móvil del hero y encabezado */
-.shell{overflow:visible}
-.topbar{position:sticky;top:0;z-index:100}
-@media(max-width:680px){
-  body{overflow-x:hidden}
-  .main{padding-left:14px;padding-right:14px}
-  .hero{width:100%;padding:12px 0 24px;gap:0;align-items:stretch}
-  .hero-picture{width:100%;height:auto;min-height:0;aspect-ratio:1.08/1;margin:0 0 18px;border-radius:28px;overflow:hidden}
-  .hero-picture .photo-art{width:100%;height:100%;object-fit:contain;object-position:center 42%;background:#38232c}
-  .hero-stamp{right:10px;bottom:12px;width:68px;height:68px;font-size:19px}
-  .hero-stamp small{font-size:5px}
-  .hero-copy{width:100%;max-width:none;min-height:0;margin:0;padding:8px 4px 12px;align-items:flex-start;text-align:left;background:none}
-  .hero-ritual,.hero-copy-art{margin-left:0!important;margin-right:0!important;object-position:left center!important}
-  .hero-ritual{width:min(88vw,320px)!important;margin-top:8px!important;margin-bottom:14px!important}
-  .hero-logo{width:min(78vw,260px)!important;max-height:105px!important;margin:8px 0 12px!important;align-self:flex-start}
-  .hero-copy-art{width:min(88vw,335px)!important;max-height:none!important;margin-bottom:16px!important}
-  .hero-buttons{justify-content:flex-start;width:100%;gap:9px}
-  .image-cta{max-width:70%;padding:0}
-  .image-cta img{width:min(66vw,205px)!important;height:auto}
-  .hero-note{justify-content:flex-start;margin-top:14px}
-}

@@ -682,6 +682,87 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   .about-bottle{width:clamp(155px,17vw,190px);height:235px}
 }
 
+
+
+/* Alineación centrada del hero y presentación transparente */
+@media(max-width:680px){
+  .hero-copy{
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:22px 18px 26px;
+    background:linear-gradient(0deg,rgba(48,27,38,.18),rgba(48,27,38,.08));
+  }
+  .hero-ritual{
+    width:min(88%,320px)!important;
+    max-width:320px;
+    margin:0 auto 12px!important;
+    object-position:center!important;
+    align-self:center;
+  }
+  .hero-logo{
+    width:min(82%,285px)!important;
+    max-width:285px;
+    max-height:155px!important;
+    margin:0 auto 12px!important;
+    align-self:center;
+    object-position:center;
+  }
+  .hero-copy-art{
+    width:min(92%,350px)!important;
+    max-width:350px;
+    margin:0 auto 17px!important;
+    object-position:center!important;
+    align-self:center;
+  }
+  .hero-buttons{
+    width:100%;
+    max-width:100%;
+    justify-content:center;
+    align-items:center;
+  }
+  .hero-buttons .image-cta{
+    width:min(100%,260px);
+    max-width:260px;
+    justify-content:center;
+    margin:0 auto;
+  }
+  .hero-buttons .image-cta img{
+    width:100%!important;
+    max-width:260px;
+    margin:0 auto;
+  }
+
+  .about-band .about-visual{
+    justify-content:center;
+    align-items:center;
+  }
+  .about-band .about-heading{
+    margin:0 auto;
+    align-self:center;
+  }
+  .about-band .about-bottle{
+    right:-12px;
+    left:auto;
+  }
+  .about-band p{
+    text-align:center;
+    background:transparent!important;
+    padding:10px 8px 0;
+    margin-top:-10px;
+  }
+  .about-band .about-image-button{
+    display:flex;
+    width:100%;
+    justify-content:center;
+    margin:12px auto 0;
+  }
+  .about-band .about-image-button img{
+    display:block;
+    margin:0 auto;
+  }
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

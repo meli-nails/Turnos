@@ -41,7 +41,7 @@
  .icon-btn{width:39px;height:39px;border:0;background:transparent;color:#482f37}
  .main{padding:0 17px 88px}
  body:has(#view-home.active) .main{padding:0 0 28px}
- .hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-height:calc(100svh - 64px);padding:0;margin:0}
+ .hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0;margin:0}
  .hero-picture{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;border-radius:0 0 25px 25px;box-shadow:none;background:#d9b9b9}
  .hero-picture:before{background:linear-gradient(180deg,#f5dfe044 0%,#40252a08 30%,#2e171d88 100%)}
  .hero-picture:after{display:none}
@@ -153,7 +153,7 @@
  .icon-btn.mobile-menu-toggle{width:42px;height:42px;color:#bd4f7a}
  .mobile-menu-toggle svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round}
  body:has(#view-home.active) .main{padding:0 0 25px}
- .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:0;height:clamp(310px,82vw,390px);padding:0;overflow:hidden;border-radius:0 0 25px 25px;background:#50333b}
+ .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:0;overflow:hidden;border-radius:0 0 25px 25px;background:#50333b}
  .hero-picture{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;border-radius:0;box-shadow:none}
  .hero-picture:before{background:linear-gradient(90deg,#1c111008 0%,#2a17131a 43%,#321b27b8 62%,#321b27c9 100%),linear-gradient(0deg,#321b2760,transparent 48%)}
  .hero-picture .photo-art{object-position:36% center}
@@ -446,8 +446,6 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
     position:relative;
     display:block;
     width:100%;
-    height:clamp(500px,145vw,590px);
-    min-height:500px;
     padding:0;
     margin:0;
     overflow:hidden;
@@ -879,7 +877,7 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
 
 /* Reducción sutil de los tres elementos principales del hero en móvil */
 @media(max-width:680px){
-  .hero{height:350px;min-height:350px}
+  .hero{height:450px;min-height:450px}
   .hero-copy-art{display:none!important}
   .hero-ritual{width:min(88%,300px)!important;max-width:300px;margin-top:3px!important;transform:scale(.95);transform-origin:center}
   .hero-buttons .image-cta img{width:100%!important;max-width:250px!important;transform:scale(.95);transform-origin:center}

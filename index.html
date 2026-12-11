@@ -489,7 +489,7 @@ function renderFilters(){const cats=meliCategories(),target=document.getElementB
 function renderCatalog(){renderFilters();const target=document.getElementById("catalogGrid");if(!target)return;if(!designs.length){target.innerHTML='<div class="empty-state" style="grid-column:1/-1">Estamos preparando la galería de diseños. Podés reservar igualmente un servicio.</div>';return;}let q=(document.getElementById("searchInput")?.value||"").toLowerCase();let arr=designs.map((d,i)=>({...d,i})).filter(d=>(filter==="Todos"||d.category===filter)&&(`${d.name} ${d.category} ${d.desc}`).toLowerCase().includes(q));target.innerHTML=arr.length?arr.map(d=>cardMarkup(d,d.i)).join(""):`<div class="empty-state" style="grid-column:1/-1">No encontramos ese diseño. Probá con otra búsqueda.</div>`}
 function toggleFavoriteByIndex(index){const item=designs[Number(index)];if(item)toggleFavorite(item.name);}
 function setFilter(c){filter=c;renderCatalog()}
-function toggleFavorite(name){favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];try{localStorage.setItem("meli-favorites",JSON.stringify(favorites))}catch{}renderCatalog();renderGallery("homeGallery",[0,2,3]);renderGallery("profileGallery",[1,4,6]);showToast(favorites.includes(name)?"Guardado en tus favoritos":"Quitado de tus favoritos")}
+function toggleFavorite(name){favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];try{localStorage.setItem("meli-favorites",JSON.stringify(favorites))}catch{}renderCatalog();renderGallery("homeGallery",[0,1,2,3]);renderGallery("profileGallery",[1,4,6]);showToast(favorites.includes(name)?"Guardado en tus favoritos":"Quitado de tus favoritos")}
 function renderServiceOptions(){
  const target=document.getElementById("serviceOptions");if(!target)return;
  target.innerHTML=services.map((service,index)=>{const selected=selectedServices.includes(index);return `<button type="button" class="option ${selected?"selected":""}" aria-pressed="${selected}" onclick="setService(${index})"><span class="service-check" aria-hidden="true">${selected?"✓":""}</span><span class="option-copy"><b>${meliEsc(service.name)}</b><small>${meliEsc(service.detail)}</small></span><span class="option-price">${money(service.price)}</span></button>`;}).join("");
@@ -795,7 +795,7 @@ function closeModal(){document.getElementById("modal").classList.remove("open")}
 function showToast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400)}
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-renderHomeServices();renderGallery("homeGallery",[0,2,3]);renderGallery("profileGallery",[1,4,6]);renderCatalog();renderBooking();
+renderHomeServices();renderGallery("homeGallery",[0,1,2,3]);renderGallery("profileGallery",[1,4,6]);renderCatalog();renderBooking();
 </script>
 <script>
 // Fotos de Unsplash (licencia Unsplash; las imágenes se cargan desde la web).
@@ -810,7 +810,7 @@ const remoteNailPhotos={
 Object.assign(PHOTO_DATA,remoteNailPhotos);
 document.getElementById("heroPhoto").src=PHOTO_DATA.hero;
 document.getElementById("profilePhoto").src=PHOTO_DATA.hero;
-renderGallery("homeGallery",[0,2,3]);
+renderGallery("homeGallery",[0,1,2,3]);
 renderGallery("profileGallery",[1,4,6]);
 renderCatalog();
 renderBooking();
@@ -881,7 +881,7 @@ document.querySelectorAll(".photo-art").forEach(img=>{
   }
   selectedTime="";bookingCreated=false;
   dbReady=true;
-  renderHomeServices();renderGallery("homeGallery",[0,1,2]);renderGallery("profileGallery",[1,2,0]);
+  renderHomeServices();renderGallery("homeGallery",[0,1,2,3]);renderGallery("profileGallery",[1,2,0]);
   renderCatalog();renderBooking();updateSummary();syncBookingButton();
  }catch(error){setCatalogError(error);}
 })();

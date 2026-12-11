@@ -942,6 +942,20 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
     transform:translateY(4px);
   }
 }
+
+/* Compactar título y precio en las tarjetas de servicios móviles */
+@media(max-width:680px){
+  .service-line{
+    gap:2px;
+  }
+  .service-line b{
+    min-height:0;
+    margin:0;
+  }
+  .service-line .price{
+    margin:0;
+  }
+}
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

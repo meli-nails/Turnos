@@ -198,6 +198,18 @@
  .mobile-menu-toggle,.mobile-menu{display:none!important}
 }
 
+/* Ajustes finales solicitados para la identidad y los botones gráficos */
+.brand{position:static;left:auto;transform:none;margin-right:auto;justify-content:flex-start}
+.brand-image{display:block;width:190px;height:54px;object-fit:contain;object-position:left center}
+.about-image-button{display:inline-flex;align-items:center;justify-content:flex-start;border:0;padding:0;background:transparent;cursor:pointer;line-height:0}
+.about-image-button img{display:block;width:min(100%,250px);height:auto;object-fit:contain}
+@media(max-width:680px){
+ .topbar{display:flex;align-items:center}
+ .brand{position:static;left:auto;transform:none;margin-right:auto;gap:0}
+ .brand-image{width:min(54vw,205px);height:52px;object-position:left center}
+ .about-image-button img{width:min(72vw,235px)}
+}
+
 /* Transiciones suaves: solo movimiento y opacidad, sin alterar el diseño. */
 .mn-reveal{opacity:0;transform:translate3d(0,16px,0);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
 .mn-reveal.mn-visible{opacity:1;transform:translate3d(0,0,0)}
@@ -359,7 +371,6 @@ window.MELI_EMAILJS_CONFIG = {
 <div class="shell">
 <header class="topbar">
   <button type="button" class="brand" onclick="go('home')" aria-label="Inicio Meli Nails">
-    <img class="brand-bottle" src="./assets/esmalte-meli-nails.png" alt="">
     <img class="brand-image" src="./assets/Polish_20261210_200617186.png" alt="Meli Nails">
   </button>
   <div class="top-actions">
@@ -383,7 +394,7 @@ window.MELI_EMAILJS_CONFIG = {
   </div>
   <div class="section"><div class="section-head"><div><img class="asset-heading section-heading service-heading" src="./assets/servicios-un-servicio-a-tu-medida.png" alt="Cuidado con intención · Un servicio a tu medida"></div><button type="button" class="btn ghost small" onclick="go('booking')">Ver servicios</button></div>  <div class="service-strip" id="homeServiceStrip" aria-live="polite"></div></div>
   <div class="section"><div class="section-head"><div><img class="asset-heading section-heading gallery-heading" src="./assets/disenos-para-guardar.png" alt="Inspirate · Diseños para guardar"></div><button type="button" class="btn ghost small" onclick="go('catalog')">Ver catálogo</button></div><div class="gallery" id="homeGallery"></div></div><div class="social-prompt"><img src="./assets/seguinos-en-instagram.png" alt="Seguinos en Instagram"></div>
-  <div class="about-band"><div class="about-visual"><img class="asset-heading about-heading" src="./assets/hola-soy-meli-hago-unas-con-amor.png?v=3" alt="Hola, soy Meli. Hago uñas con amor."><img class="about-bottle" src="./assets/esmalte-meli-nails.png" alt="Esmalte de Meli Nails"></div><p>Me encanta transformar una idea chiquita en algo que te haga sonreír cada vez que mirás tus manos. Acá no hay apuro: elegimos juntas, charlamos y cuidamos cada detalle.<br><br><button type="button" class="btn secondary small" onclick="go('profile')">Conoceme un poquito</button></p></div>
+  <div class="about-band"><div class="about-visual"><img class="asset-heading about-heading" src="./assets/hola-soy-meli-hago-unas-con-amor.png?v=3" alt="Hola, soy Meli. Hago uñas con amor."><img class="about-bottle" src="./assets/esmalte-meli-nails.png" alt="Esmalte de Meli Nails"></div><p>Me encanta transformar una idea chiquita en algo que te haga sonreír cada vez que mirás tus manos. Acá no hay apuro: elegimos juntas, charlamos y cuidamos cada detalle.<br><br><button type="button" class="about-image-button" onclick="go('profile')" aria-label="Conoceme un poquito"><img src="./assets/Polish_20261210_193953630.png" alt="Conoceme un poquito"></button></p></div>
   <div class="section"><div class="section-head"><div><img class="asset-heading section-heading experience-heading" src="./assets/la-experiencia-un-espacio-para-vos.png" alt="La experiencia · Un espacio para vos"></div></div><div class="quote">Cada turno es un espacio para elegir juntas, cuidar cada detalle y encontrar un diseño que vaya con vos.<small>LA FILOSOFÍA DE MELI NAILS</small></div></div>
   <div class="section booking-invitation" style="padding-top:10px"><div class="section-head"><div><img class="asset-heading next-visit-heading" src="./assets/tu-proximo-ratito-empieza-aca.png" alt="Nos encontramos · Tu próximo ratito empieza acá"></div></div>
 </section>
@@ -470,7 +481,7 @@ function meliImageSource(url,tone="french"){const fallback=PHOTO_DATA[tone]||PHO
 function art(tone="french",imageUrl=""){const labels={french:"manicura francesa",pink:"nail art rosa",nude:"manicura nude",cherry:"diseño cereza",hero:"manicura delicada"},fallback=PHOTO_DATA[tone]||PHOTO_DATA.hero;return `<img class="photo-art" src="${meliEsc(meliImageSource(imageUrl,tone))}" onerror="this.onerror=null;this.src='${meliEsc(fallback)}'" alt="${meliEsc(labels[tone]||"diseño de uñas")}" loading="lazy">`}
 function cardMarkup(d,i){const favorite=favorites.includes(d.name);return `<article class="catalog-card" data-category="${meliEsc(d.category)}"><div class="catalog-img">${art(d.tone,d.image_url)}<button type="button" class="heart ${favorite?"on":""}" aria-label="Guardar favorito" onclick="toggleFavoriteByIndex(${i})">${favorite?"♥":"♡"}</button></div><div class="catalog-details"><div class="title-row"><b>${meliEsc(d.name)}</b><strong>${money(d.price)}</strong></div><div class="tag">${meliEsc(d.category)}</div><p>${meliEsc(d.desc)}</p><button type="button" class="btn ghost small" onclick="chooseDesign(${i});go('booking')">Elegir diseño</button></div></article>`}
 function renderGallery(id,indices){const target=document.getElementById(id);if(!target)return;const selected=indices.map(i=>designs[i]).filter(Boolean);if(!selected.length){target.innerHTML='<p class="empty-state">Los diseños reales se publicarán aquí cuando la galería esté preparada.</p>';return;}target.innerHTML=selected.map(d=>{const idx=designs.indexOf(d),favorite=favorites.includes(d.name);return `<article class="look"><div class="look-img">${art(d.tone,d.image_url)}</div><div class="look-info"><div><b>${meliEsc(d.name)}</b><small>${meliEsc(d.category)} · ${money(d.price)}</small></div><button type="button" class="heart ${favorite?"on":""}" aria-label="Guardar favorito" onclick="toggleFavoriteByIndex(${idx})">${favorite?"♥":"♡"}</button></div></article>`}).join("")}
-function renderHomeServices(){const target=document.getElementById("homeServiceStrip");if(!target)return;const icons=["./assets/Polish_20261210_194707077.png","./assets/Polish_20261210_194417513.png","./assets/Polish_20261210_194536805.png"];target.innerHTML=services.slice(0,3).map((service,index)=>`<article class="service-line"><div class="service-symbol" aria-hidden="true"><img src="${icons[index]||icons[0]}" alt=""></div><div><b>${meliEsc(service.name)}</b><span>◷ Servicio · ${meliEsc(service.detail)}</span></div><strong class="price">${money(service.price)}</strong></article>`).join("")}
+function renderHomeServices(){const target=document.getElementById("homeServiceStrip");if(!target)return;const iconFor=name=>{const value=String(name||"").toLowerCase();if(value.includes("manos"))return "./assets/Polish_20261210_194417513.png";if(value.includes("pies"))return "./assets/Polish_20261210_194707077.png";if(value.includes("kapping"))return "./assets/Polish_20261210_194536805.png";return "./assets/Polish_20261210_194707077.png"};target.innerHTML=services.slice(0,3).map(service=>`<article class="service-line"><div class="service-symbol" aria-hidden="true"><img src="${iconFor(service.name)}" alt=""></div><div><b>${meliEsc(service.name)}</b><span>◷ Servicio · ${meliEsc(service.detail)}</span></div><strong class="price">${money(service.price)}</strong></article>`).join("")}
 const meliCategoryLabels={francesitas:"Francesitas",nail_art:"Nail art",soft_gel:"Soft gel",kapping:"Kapping",minimalistas:"Minimalistas",elaborados:"Elaborados"};
 function meliCategories(){return ["Todos",...new Set(designs.map(d=>d.category).filter(Boolean))];}
 function setFilterByIndex(index){const values=meliCategories();filter=values[index]??"Todos";renderCatalog();}

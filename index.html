@@ -828,6 +828,27 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   }
 }
 
+
+/* Evita que el contenedor de presentación sobresalga del viewport móvil */
+@media(max-width:680px){
+  .about-band{
+    box-sizing:border-box;
+    width:calc(100% - 32px);
+    max-width:calc(100% - 32px);
+    min-width:0;
+    margin-left:auto;
+    margin-right:auto;
+    overflow:hidden;
+  }
+  .about-band .about-visual,
+  .about-band p{
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

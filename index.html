@@ -633,6 +633,55 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   }
 }
 
+
+
+/* Afinado de tamaños y composición de la sección Meli */
+@media(max-width:680px){
+  .about-band .about-heading{
+    width:min(68vw,270px);
+    max-width:270px;
+    flex:0 1 270px;
+    margin-left:0;
+    transform:none;
+  }
+  .about-band .about-visual{
+    min-height:190px;
+    justify-content:flex-start;
+    align-items:center;
+    padding-left:0;
+  }
+  .about-band .about-bottle{
+    right:-12px;
+    bottom:-55px;
+    width:clamp(155px,44vw,185px);
+    height:245px;
+    object-fit:contain;
+    object-position:center bottom;
+  }
+  .about-band p{
+    font-size:14px;
+    line-height:1.7;
+    margin-top:-10px;
+    padding:10px 8px 0 0;
+  }
+  .quote{
+    font-size:15px;
+    line-height:1.65;
+    padding:21px 18px;
+  }
+  .quote small{
+    font-size:10px;
+    line-height:1.5;
+    margin-top:12px;
+  }
+}
+@media(min-width:681px){
+  .about-band p{font-size:14px;line-height:1.75}
+  .quote{font-size:17px;line-height:1.65}
+  .about-heading{width:min(100%,285px);max-width:285px}
+  .about-bottle{width:clamp(155px,17vw,190px);height:235px}
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

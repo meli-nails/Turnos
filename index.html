@@ -918,6 +918,30 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   .experience-heading{width:340px;max-width:100%;flex:0 0 auto}
 }
 
+
+/* Ajustes definitivos de presentación e Instagram en móvil */
+@media(max-width:680px){
+  .about-band .about-visual{
+    box-sizing:border-box;
+    width:calc(100% + 36px)!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:-18px!important;
+  }
+  .about-band .about-heading{
+    left:12px!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  .about-band .about-bottle{
+    right:0!important;
+    left:auto!important;
+    object-position:right bottom!important;
+  }
+  .social-prompt img{
+    transform:translateY(4px);
+  }
+}
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

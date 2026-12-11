@@ -438,6 +438,201 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   }
 }
 
+
+
+/* Re composición móvil del hero, servicios y presentación */
+@media(max-width:680px){
+  .hero{
+    position:relative;
+    display:block;
+    width:100%;
+    height:clamp(500px,145vw,590px);
+    min-height:500px;
+    padding:0;
+    margin:0;
+    overflow:hidden;
+    border-radius:0 0 26px 26px;
+    background:#38232c;
+  }
+  .hero-picture{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:0;
+    margin:0;
+    border-radius:0;
+    overflow:hidden;
+    background:#38232c;
+  }
+  .hero-picture .photo-art{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+  }
+  .hero-copy{
+    position:absolute;
+    z-index:3;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    justify-content:center;
+    width:100%;
+    max-width:none;
+    min-height:0;
+    margin:0;
+    padding:22px 18px 24px 40%;
+    color:#fff;
+    text-align:right;
+    background:linear-gradient(90deg,transparent 27%,rgba(48,27,38,.12) 48%,rgba(48,27,38,.2) 100%);
+  }
+  .hero-ritual{
+    display:block;
+    width:min(100%,300px)!important;
+    max-width:100%;
+    height:auto;
+    margin:0 0 12px!important;
+    object-position:right center!important;
+  }
+  .hero-logo{
+    display:block;
+    align-self:flex-end;
+    width:min(100%,260px)!important;
+    max-height:145px!important;
+    height:auto;
+    margin:0 0 12px!important;
+    object-fit:contain;
+    object-position:right center;
+  }
+  .hero-copy-art{
+    display:block;
+    width:100%!important;
+    max-width:100%;
+    max-height:none!important;
+    height:auto;
+    margin:0 0 18px!important;
+    object-position:right center!important;
+  }
+  .hero-buttons{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    width:100%;
+    max-width:100%;
+    gap:0;
+  }
+  .hero-buttons .image-cta{
+    display:flex;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    justify-content:flex-end;
+    overflow:visible;
+  }
+  .hero-buttons .image-cta img{
+    display:block;
+    width:min(100%,230px)!important;
+    max-width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+  .hero-buttons .btn.secondary,
+  .hero-note{display:none}
+  .hero-stamp{display:none}
+
+  .service-strip{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    gap:7px;
+  }
+  .service-line,.service-line:not(:first-child){
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    height:168px;
+    aspect-ratio: .72 / 1;
+    padding:9px 5px 8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:6px;
+    border:0;
+    border-radius:15px;
+    text-align:center;
+    background:#fbe9ef;
+  }
+  .service-symbol{
+    width:47px;
+    height:47px;
+    flex:0 0 47px;
+  }
+  .service-line>div:nth-child(2){
+    width:100%;
+    min-width:0;
+  }
+  .service-line b{
+    min-height:31px;
+    margin:0 0 3px;
+    font-size:11px;
+    line-height:1.25;
+  }
+  .service-line span{
+    font-size:9px;
+    line-height:1.2;
+  }
+  .service-line .price{
+    margin:auto 0 0;
+    padding:5px 8px;
+    font-size:11px;
+  }
+
+  .about-band{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+  }
+  .about-visual{
+    position:relative;
+    z-index:0;
+    min-height:145px;
+    justify-content:flex-start;
+    overflow:visible;
+  }
+  .about-band .about-heading{
+    position:relative;
+    z-index:2;
+    width:min(58%,210px);
+    max-width:210px;
+    flex:0 1 210px;
+  }
+  .about-band .about-bottle{
+    position:absolute;
+    z-index:0;
+    right:-8px;
+    bottom:-48px;
+    width:clamp(120px,36vw,150px);
+    height:205px;
+    object-fit:contain;
+    object-position:center bottom;
+  }
+  .about-band p{
+    position:relative;
+    z-index:3;
+    font-size:16px;
+    line-height:1.8;
+    text-align:left;
+    margin-top:-18px;
+    padding:12px 8px 0 0;
+    background:linear-gradient(180deg,rgba(248,238,235,.88),rgba(248,238,235,.97) 30%);
+  }
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

@@ -874,6 +874,28 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   .service-heading,.gallery-heading{width:min(100%,335px)}
 }
 
+
+/* Centrado consistente de todos los encabezados gráficos en vista móvil */
+@media(max-width:680px){
+  .section-head>div{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    min-width:0;
+  }
+  .section-heading,
+  .service-heading,
+  .gallery-heading,
+  .experience-heading,
+  .next-visit-heading{
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+    object-position:center;
+  }
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

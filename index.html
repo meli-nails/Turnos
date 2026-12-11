@@ -860,6 +860,14 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   .next-visit-heading{width:min(100%,350px)}
 }
 
+
+/* Reducción sutil de los tres elementos principales del hero en móvil */
+@media(max-width:680px){
+  .hero-ritual{transform:scale(.95);transform-origin:center}
+  .hero-copy-art{transform:scale(.95);transform-origin:center}
+  .hero-buttons .image-cta img{transform:scale(.95);transform-origin:center}
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

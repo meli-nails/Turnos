@@ -779,6 +779,55 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   }
 }
 
+
+
+/* El esmalte se dibuja dentro del área sin modificar sus dimensiones */
+@media(max-width:680px){
+  .about-band,
+  .about-band .about-visual{
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  .about-band .about-visual{
+    position:relative;
+    display:block;
+    height:190px;
+    min-height:190px;
+    max-height:190px;
+    padding:0;
+    overflow:hidden;
+  }
+  .about-band .about-heading{
+    position:absolute;
+    z-index:2;
+    left:0;
+    top:50%;
+    width:min(68%,270px);
+    max-width:68%;
+    margin:0;
+    transform:translateY(-50%);
+  }
+  .about-band .about-bottle{
+    position:absolute!important;
+    z-index:0;
+    top:auto;
+    right:0!important;
+    bottom:-42px;
+    left:auto!important;
+    display:block;
+    width:clamp(150px,43vw,180px);
+    max-width:52%;
+    height:230px;
+    max-height:none;
+    margin:0;
+    flex:none;
+    object-fit:contain;
+    object-position:right bottom;
+  }
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

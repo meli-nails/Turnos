@@ -975,11 +975,16 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
 }
 
  
-/* Ajuste fino del hero y del botón principal en móvil */
+/* Desplazar el botón de reserva hacia abajo sin modificar su tamaño */
 @media(max-width:680px){
-  .hero{height:490px;min-height:490px}
-  .hero-buttons .image-cta{transform:translateY(4px)}
-  .hero-buttons .image-cta:hover{transform:translateY(2px) scale(1.015)}
+  .hero-buttons .image-cta,
+  .hero-buttons .image-cta:hover{
+    transform:translateY(14px);
+  }
+
+  /* Indicador visual de actualización: hamburguesa azul */
+  .icon-btn.mobile-menu-toggle{color:#2563eb!important}
+  .mobile-menu-toggle svg{stroke:currentColor!important}
 }
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->

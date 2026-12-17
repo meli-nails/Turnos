@@ -66,7 +66,8 @@ El panel permite subir JPG, PNG y WebP de hasta 5 MB al bucket público `media`.
 - Consulta real de disponibilidad mediante `get_available_slots_v2` para un servicio activo.
 - Revisión de las políticas RLS de servicios, diseños, reservas, clientes y bloqueos.
 - Se comprobó que un código de premio inválido se rechaza sin crear una reserva.
-- Se probó en una transacción revertida que completar un turno registra una visita y cancelar un turno restaura el premio.
-- No se creó ninguna reserva de prueba real.
+- Se probó en una transacción revertida el flujo completo de reserva con 20% de descuento, actualización de la seña y restauración del premio al cancelar.
+- Se verificó que completar un turno registra una visita y que la cancelación revierte el registro correspondiente.
+- Todas las pruebas de reservas se revirtieron: no quedaron reservas ni recompensas de prueba en la base.
 
 La prueba final de una reserva real debe hacerse desde la web publicada con una reserva que quieras registrar; el envío genera una fila real en `bookings`.

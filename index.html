@@ -986,7 +986,7 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   .icon-btn.mobile-menu-toggle{color:#bd4f7a!important}
   .mobile-menu-toggle svg{stroke:currentColor!important}
 }
-.club-card{max-width:650px;margin:10px auto 45px;padding:clamp(22px,5vw,38px);border:1px solid #ecd7dc;border-radius:24px;background:linear-gradient(145deg,#fffaf8,#f8e9ed);box-shadow:0 15px 45px #8c536112}.club-card-brand{font:400 36px Italianno,cursive;color:#a8516a}.club-card-brand span{display:block;font:800 9px var(--display);letter-spacing:2px;margin-top:3px}.club-card h2{font:700 clamp(23px,4vw,32px) var(--display);color:#6f4352;margin:20px 0 8px}.club-card p{font-size:12px;line-height:1.7;color:#806d72}.club-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0 12px}.club-step{border:1px solid #e6cbd3;background:#fff9f8;border-radius:14px;padding:12px 5px;text-align:center;color:#9a7b84;font-size:10px}.club-step.done{background:#b66c86;border-color:#b66c86;color:#fff}.club-reward{padding:16px;border-radius:15px;background:#fff;color:#91536b;margin-top:15px}.club-reward strong{font:800 27px var(--display);display:block;color:#b66c86}.club-card .field input{text-transform:uppercase;letter-spacing:1px}</style>
+.club-card{max-width:650px;margin:10px auto 45px;padding:clamp(22px,5vw,38px);border:1px solid #ecd7dc;border-radius:24px;background:linear-gradient(145deg,#fffaf8,#f8e9ed);box-shadow:0 15px 45px #8c536112}.club-card-brand{font:400 36px Italianno,cursive;color:#a8516a}.club-card-brand span{display:block;font:800 9px var(--display);letter-spacing:2px;margin-top:3px}.club-card h2{font:700 clamp(23px,4vw,32px) var(--display);color:#6f4352;margin:20px 0 8px}.club-card p{font-size:12px;line-height:1.7;color:#806d72}.club-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0 12px}.club-step{border:1px solid #e6cbd3;background:#fff9f8;border-radius:14px;padding:12px 5px;text-align:center;color:#9a7b84;font-size:10px}.club-step.done{background:#b66c86;border-color:#b66c86;color:#fff}.club-reward{padding:16px;border-radius:15px;background:#fff;color:#91536b;margin-top:15px}.club-reward strong{font:800 27px var(--display);display:block;color:#b66c86}.club-card .field input{text-transform:uppercase;letter-spacing:1px}.club-booking-toggle{display:flex;gap:10px;align-items:flex-start;padding:12px;margin:12px 0;border:1px solid #ecd3da;border-radius:12px;background:#fff5f6;color:#815263;font-size:11px;line-height:1.5}.club-booking-toggle[hidden]{display:none}.club-booking-toggle input{accent-color:var(--rose);margin-top:2px}.club-history{display:grid;gap:7px;margin-top:14px}.club-history-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ecdde0;font-size:11px}</style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 <script>
@@ -1045,13 +1045,16 @@ window.MELI_EMAILJS_CONFIG = {
     <div class="booking-card"><h3>06 · ¿Dónde querés atenderte?</h3><div class="field"><label for="serviceLocation">Modalidad de atención</label><select id="serviceLocation" onchange="setLocation(this.value)"><option value="En el espacio de Meli">En el espacio de Meli</option><option value="A domicilio">A domicilio (en mi casa)</option></select><small id="homeVisitNotice" style="display:none;color:#8c7779;line-height:1.6">El adicional por traslado se conversa con Meli según la zona. Como referencia, puede ser de $3.000 a $5.000 y no se suma automáticamente al total.</small></div></div>
     <div class="booking-card"><h3>07 · Tus datos</h3><div class="field"><label for="clientName">Tu nombre</label><input id="clientName" placeholder="¿Cómo te llamás?"></div><div class="field"><label for="clientPhone">WhatsApp</label><input id="clientPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ingresá tu número con código de área"></div><div class="field"><label for="clientNote">¿Algo que quieras contarme?</label><textarea id="clientNote" placeholder="Alergias u otro detalle importante..."></textarea></div></div>
   </div>
-  <aside class="booking-aside"><h3>Tu cita, en resumen</h3><div class="summary-row"><span>Servicios / diseño</span><strong id="sumService">Elegí hasta 2 servicios o un diseño</strong></div><div class="summary-row"><span>Extras</span><strong id="sumExtras">Ninguno</strong></div><div class="summary-row"><span>Fecha</span><strong id="sumDate">Elegí un día</strong></div><div class="summary-row"><span>Horario</span><strong id="sumTime">Elegí un horario</strong></div><div class="summary-row"><span>Atención</span><strong id="sumLocation">En el espacio de Meli</strong></div><div class="summary-total"><span>Total</span><span id="sumPrice">$16.000</span></div><div style="font-size:10px;color:#8c7779">El total incluye los extras seleccionados. El traslado a domicilio se acuerda aparte. Seña estimada: <b id="sumDeposit">—</b></div><button class="btn" id="bookingSubmit" onclick="submitBooking()" type="button" disabled>Enviar solicitud por WhatsApp</button><p style="font-size:9px;line-height:1.5;color:#8c7779;margin:12px 0 0;text-align:center">Al tocar el botón se abrirá wa.me con el mensaje completo. En WhatsApp, tocá “Enviar” para mandárselo a Meli.</p></aside></div>
+  <aside class="booking-aside"><h3>Tu cita, en resumen</h3><div class="summary-row"><span>Servicios / diseño</span><strong id="sumService">Elegí hasta 2 servicios o un diseño</strong></div><div class="summary-row"><span>Extras</span><strong id="sumExtras">Ninguno</strong></div><div class="summary-row"><span>Fecha</span><strong id="sumDate">Elegí un día</strong></div><div class="summary-row"><span>Horario</span><strong id="sumTime">Elegí un horario</strong></div><div class="summary-row"><span>Atención</span><strong id="sumLocation">En el espacio de Meli</strong></div><div class="summary-total"><span>Total</span><span id="sumPrice">$16.000</span></div>
+  <div class="summary-row" id="sumClubDiscountRow" style="display:none"><span>Descuento Club Meli</span><strong id="sumClubDiscount">—</strong></div>
+  <label id="clubRewardToggle" class="club-booking-toggle" hidden><input id="clubUseReward" type="checkbox" onchange="toggleClubReward(this.checked)"><span><b>Usar mi recompensa del 20%</b><br>Se descuenta del servicio o diseño. Los extras no tienen descuento.</span></label>
+  <div style="font-size:10px;color:#8c7779">El total incluye los extras seleccionados. El traslado a domicilio se acuerda aparte. Seña estimada: <b id="sumDeposit">—</b></div><button class="btn" id="bookingSubmit" onclick="submitBooking()" type="button" disabled>Enviar solicitud por WhatsApp</button><p style="font-size:9px;line-height:1.5;color:#8c7779;margin:12px 0 0;text-align:center">Al tocar el botón se abrirá wa.me con el mensaje completo. En WhatsApp, tocá “Enviar” para mandárselo a Meli.</p></aside></div>
 </section>
 <section class="view" id="view-profile">
  <div class="page-intro"><div><div class="eyebrow">Detrás de cada detalle</div><h1 class="display">Un gusto, soy Meli.</h1><p>Manicurista y coleccionista de pequeños momentos bonitos.</p></div></div>
  <div class="section-head"><div><div class="eyebrow">Un poquito de inspiración</div><h2>Mi trabajo, en detalle</h2></div></div><div class="gallery" id="profileGallery"></div>
 </section>
-<section class="view" id="view-club"><div class="page-intro"><div><div class="eyebrow">Un mimo por elegirnos</div><h1 class="display">Club Meli</h1><p>Cada cuatro turnos realizados, recibís un 20% de descuento para tu próxima visita. Tu premio vence a los 30 días.</p></div></div><div class="club-card"><div class="club-card-brand">Meli Nails <span>CLUB DE CLIENTAS</span></div><h2>Tus visitas tienen recompensa.</h2><p>Ingresá el código de una reserva que hayas realizado para consultar tu progreso y tus beneficios. Encontrás el código en la confirmación y en el mensaje de WhatsApp.</p><div class="field"><label for="clubBookingCode">Código de tu reserva</label><input id="clubBookingCode" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: A1B2C3D4E5F6"></div><button class="btn" type="button" id="clubLookupButton" onclick="lookupClubProgress()">Consultar mi Club Meli</button><div id="clubProgressResult" aria-live="polite"></div></div></section><section class="view" id="view-confirmation"><div style="max-width:570px;margin:55px auto;text-align:center"><div class="confirmation-mark">✓</div><div class="eyebrow">Qué lindo plan</div><h1 class="display" style="font-size:42px;margin:12px 0">¡Tu solicitud está registrada!</h1><p style="color:var(--muted);font-size:13px">Tu solicitud quedó guardada en el sistema. Se abrirá WhatsApp para avisarle a Meli; revisá el mensaje y tocá “Enviar”.</p><div class="confirm-card" id="confirmationSummary"></div><div class="confirm-actions"><button type="button" class="btn secondary" onclick="go('booking')">Elegir otro turno</button><button type="button" class="btn" onclick="go('home')">Volver al inicio</button></div></div></section>
+<section class="view" id="view-club"><div class="page-intro"><div><div class="eyebrow">Un mimo por elegirnos</div><h1 class="display">Club Meli</h1><p>Cada cuatro turnos realizados, recibís un 20% de descuento para tu próxima visita. Tu premio no tiene vencimiento.</p></div></div><div class="club-card"><div class="club-card-brand">Meli Nails <span>CLUB DE CLIENTAS</span></div><h2>Tus visitas tienen recompensa.</h2><p>Ingresá el código de una reserva que hayas realizado para consultar tu progreso y tus beneficios. Encontrás el código en la confirmación y en el mensaje de WhatsApp.</p><div class="field"><label for="clubBookingCode">Código de tu reserva</label><input id="clubBookingCode" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: A1B2C3D4E5F6"></div><button class="btn" type="button" id="clubLookupButton" onclick="lookupClubProgress()">Consultar mi Club Meli</button><div id="clubProgressResult" aria-live="polite"></div></div></section><section class="view" id="view-confirmation"><div style="max-width:570px;margin:55px auto;text-align:center"><div class="confirmation-mark">✓</div><div class="eyebrow">Qué lindo plan</div><h1 class="display" style="font-size:42px;margin:12px 0">¡Tu solicitud está registrada!</h1><p style="color:var(--muted);font-size:13px">Tu solicitud quedó guardada en el sistema. Se abrirá WhatsApp para avisarle a Meli; revisá el mensaje y tocá “Enviar”.</p><div class="confirm-card" id="confirmationSummary"></div><div class="confirm-actions"><button type="button" class="btn secondary" onclick="go('booking')">Elegir otro turno</button><button type="button" class="btn" onclick="go('home')">Volver al inicio</button></div></div></section>
 </main>
 <nav class="bottom-nav" aria-label="Navegación principal">
  <button type="button" class="nav-item active" data-page="home" onclick="go('home')"><span class="icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Inicio</span></button>
@@ -1105,6 +1108,9 @@ let depositPercent=30;
 let dbReady=false;
 const getStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 let favorites=getStore("meli-favorites",[]);
+let clubBookingCode=getStore("meli-club-booking-code","");
+let clubProgressData=null;
+let clubUseReward=false;
 const money=n=>"$"+Number(n).toLocaleString("es-AR");
 function meliEsc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));}
 function meliImageSource(url,tone="french"){const fallback=PHOTO_DATA[tone]||PHOTO_DATA.hero,raw=String(url||"").trim();if(!raw)return fallback;try{if(/^https?:\/\//i.test(raw)){const parsed=new URL(raw);return parsed.href;}const base=new URL('.',location.href),relative=raw.replace(/^\/+/,''),parsed=new URL(relative,base);if(parsed.origin===location.origin)return parsed.href;}catch{}return fallback;}
@@ -1239,21 +1245,28 @@ function renderTimes(){
 }
 function selectTime(time){if(!selectedDate||!BOOKING_HOURS.includes(time))return;selectedTime=time;bookingCreated=false;renderTimes();updateSummary();saveBookingState();syncBookingButton();}
 function updateSummary(){
- const chosenServices=getSelectedServices();
- const design=selectedDesign>=0?designs[selectedDesign]:null;
- const hasOption=!!design||chosenServices.length>0;
- const basePrice=design?Number(design.price||0):chosenServices.reduce((sum,service)=>sum+Number(service.price||0),0);
- const chosenExtras=extras.filter(extra=>selectedExtras.includes(extra.id));
- const extrasPrice=chosenExtras.reduce((sum,extra)=>sum+extra.price,0);
- const totalPrice=basePrice+extrasPrice;
- const chosenLabel=design?`Diseño · ${design.name}`:chosenServices.length?`Servicios · ${chosenServices.map(service=>service.name).join(" + ")}`:"Elegí hasta 2 servicios o un diseño";
- const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
- put("sumService",chosenLabel);
- put("sumExtras",chosenExtras.length?chosenExtras.map(extra=>`${extra.name} (${money(extra.price)})`).join(", "):"Ninguno");
- put("sumPrice",hasOption?money(totalPrice):"—");put("sumDeposit",hasOption?money(Math.round(totalPrice*depositPercent/100)):"—");
- put("sumDate",selectedDate?new Intl.DateTimeFormat("es-AR",{weekday:"short",day:"numeric",month:"short"}).format(new Date(selectedDate+"T12:00:00")):"Elegí un día");
- put("sumTime",selectedTime||"Elegí un horario");put("sumLocation",selectedLocation);
- const notice=document.getElementById("homeVisitNotice");if(notice)notice.style.display=selectedLocation==="A domicilio"?"block":"none";
+  const chosenServices=getSelectedServices();
+  const design=selectedDesign>=0?designs[selectedDesign]:null;
+  const hasOption=!!design||chosenServices.length>0;
+  const basePrice=design?Number(design.price||0):chosenServices.reduce((sum,service)=>sum+Number(service.price||0),0);
+  const chosenExtras=extras.filter(extra=>selectedExtras.includes(extra.id));
+  const extrasPrice=chosenExtras.reduce((sum,extra)=>sum+extra.price,0);
+  const canUseReward=!!clubBookingCode&&Number(clubProgressData?.available_rewards||0)>0;
+  if(!canUseReward)clubUseReward=false;
+  const discountAmount=clubUseReward?Math.round(basePrice*0.20):0;
+  const totalPrice=basePrice+extrasPrice-discountAmount;
+  const chosenLabel=design?`Diseño · ${design.name}`:chosenServices.length?`Servicios · ${chosenServices.map(service=>service.name).join(" + ")}`:"Elegí hasta 2 servicios o un diseño";
+  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  const toggle=document.getElementById("clubRewardToggle"),checkbox=document.getElementById("clubUseReward");
+  if(toggle)toggle.hidden=!canUseReward;if(checkbox)checkbox.checked=clubUseReward;
+  const discountRow=document.getElementById("sumClubDiscountRow");if(discountRow)discountRow.style.display=discountAmount>0?"flex":"none";
+  put("sumClubDiscount",discountAmount>0?"-"+money(discountAmount):"—");
+  put("sumService",chosenLabel);
+  put("sumExtras",chosenExtras.length?chosenExtras.map(extra=>`${extra.name} (${money(extra.price)})`).join(", "):"Ninguno");
+  put("sumPrice",hasOption?money(totalPrice):"—");put("sumDeposit",hasOption?money(Math.round(totalPrice*depositPercent/100)):"—");
+  put("sumDate",selectedDate?new Intl.DateTimeFormat("es-AR",{weekday:"short",day:"numeric",month:"short"}).format(new Date(selectedDate+"T12:00:00")):"Elegí un día");
+  put("sumTime",selectedTime||"Elegí un horario");put("sumLocation",selectedLocation);
+  const notice=document.getElementById("homeVisitNotice");if(notice)notice.style.display=selectedLocation==="A domicilio"?"block":"none";
 }
 async function sendMeliBookingEmail(details){
  const config=window.MELI_EMAILJS_CONFIG||{};
@@ -1304,7 +1317,8 @@ async function submitBooking(){
  const chosenExtras=extras.filter(extra=>selectedExtras.includes(extra.id));
  const basePrice=design?Number(design.price||0):chosenServices.reduce((sum,service)=>sum+Number(service.price||0),0);
  const extrasPrice=chosenExtras.reduce((sum,extra)=>sum+Number(extra.price||0),0);
- const price=basePrice+extrasPrice;
+ const discountAmount=clubUseReward&&Number(clubProgressData?.available_rewards||0)>0?Math.round(basePrice*0.20):0;
+  const price=basePrice+extrasPrice-discountAmount;
  const deposit=Math.round(price*depositPercent/100);
  const location=selectedLocation;
  const dateLabel=new Intl.DateTimeFormat("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(selectedDate+"T12:00:00"));
@@ -1318,7 +1332,7 @@ async function submitBooking(){
  try{whatsappWindow=window.open("about:blank","_blank");}catch(error){console.warn("El navegador bloqueó la pestaña previa de WhatsApp:",error);}
  try{
   const selected=getSelectedRpcOption();
-  const {data,error}=await window.MELI_DB.rpc("create_booking_request_v3",{
+  const {data,error}=await window.MELI_DB.rpc("create_booking_request_v4",{
    p_service_ids:selected.p_service_ids,
    p_design_id:selected.p_design_id,
    p_starts_at:selectedSlot.starts_at,
@@ -1326,16 +1340,22 @@ async function submitBooking(){
    p_phone:phone,
    p_notes:notes,
    p_extras:selectedExtras,
-   p_location:location
+   p_location:location,
+   p_club_booking_code:clubUseReward?clubBookingCode:null,
+   p_use_reward:!!clubUseReward
   });
   if(error)throw error;
   const bookingCode=String(data||"").trim();
   if(!bookingCode)throw new Error("La base de datos no devolvió el código de solicitud.");
   bookingCreated=true;
   saveBookingState();
+  clubBookingCode=bookingCode;
+  clubProgressData=null;
+  clubUseReward=false;
+  try{localStorage.setItem("meli-club-booking-code",bookingCode)}catch{}
   // El correo es una notificación secundaria: nunca debe impedir la reserva ni WhatsApp.
   void sendMeliBookingEmail({
-   bookingCode,name,phone,chosenLabel,extrasLabel,basePrice,price,deposit,
+   bookingCode,name,phone,chosenLabel,extrasLabel,basePrice,discountAmount,price,deposit,
    dateLabel,time:selectedTime,location,notes
   });
   const message=[
@@ -1347,6 +1367,7 @@ async function submitBooking(){
    `*Opción elegida:* ${chosenLabel}`,
    `*Extras:* ${extrasLabel}`,
    `*Precio de los servicios/diseño:* ${money(basePrice)}`,
+   discountAmount>0?`*Descuento Club Meli (20%):* -${money(discountAmount)}`:null,
    `*Total:* ${money(price)}`,
    `*Fecha:* ${dateLabel}`,
    `*Horario:* ${selectedTime}`,
@@ -1364,7 +1385,8 @@ async function submitBooking(){
     ["Opción",chosenLabel],
     ["Fecha",dateLabel],
     ["Horario",selectedTime],
-    ["Total",money(price)],
+    ...(discountAmount>0?[["Descuento Club Meli","-"+money(discountAmount)]]:[]),
+     ["Total",money(price)],
     ["Seña estimada",money(deposit)]
    ].map(([label,value])=>`<div class="summary-row"><span>${meliEsc(label)}</span><strong>${meliEsc(value)}</strong></div>`).join("");
    const clubCta=document.createElement("button");
@@ -1381,6 +1403,11 @@ async function submitBooking(){
   if(whatsappWindow&&!whatsappWindow.closed){try{whatsappWindow.close();}catch{}}
   const raw=String(error?.message||error||"");
   const messages=[
+   ["CLUB_BOOKING_CODE_REQUIRED","Ingresá el código de una reserva anterior para usar tu beneficio."],
+   ["CLUB_BOOKING_CODE_INVALID","El código no corresponde al WhatsApp ingresado."],
+   ["CLUB_REWARD_UNAVAILABLE","No tenés un descuento disponible para esta reserva."],
+   ["CLUB_REWARD_INVALID","La recompensa no es válida. Contactá a Meli."],
+   ["CLUB_DISCOUNT_INVALID","No se pudo calcular el descuento. Revisá el servicio elegido."],
    ["SLOT_UNAVAILABLE","Ese horario acaba de ocuparse o dejó de estar disponible. Elegí otro."],
    ["TOO_MANY_PENDING","Ya tenés varias solicitudes pendientes. Contactá a Meli por WhatsApp."],
    ["TOO_MANY_SERVICES","Podés reservar como máximo dos servicios por turno."],
@@ -1411,23 +1438,35 @@ function toggleMobileMenu(){
   trigger.setAttribute("aria-expanded",String(opening));
 }
 function renderClubProgress(data){
- const target=document.getElementById('clubProgressResult');if(!target)return;
- const visits=Number(data?.cycle_visits||0),remaining=Number(data?.visits_to_reward||4),reward=data?.reward;
- const steps=[1,2,3,4].map(n=>'<div class="club-step '+(n<=visits?'done':'')+'">'+(n<=visits?'✓':'♡')+'<br>Visita '+n+'</div>').join('');
- let rewardHtml='';
- if(reward?.available){const expires=new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'long',year:'numeric',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(reward.expires_at));rewardHtml='<div class="club-reward"><strong>20% OFF</strong><b>¡Tu recompensa está disponible!</b><p>Usala antes del '+meliEsc(expires)+'. Para aplicarla, avisale a Meli al coordinar tu próximo turno.</p></div>'}
- else if(reward?.expired){rewardHtml='<div class="club-reward"><b>Tu recompensa anterior venció.</b><p>Seguí sumando visitas para desbloquear el próximo beneficio.</p></div>'}
- else if(reward?.redeemed_at){rewardHtml='<div class="club-reward"><b>¡Ya usaste tu recompensa!</b><p>Gracias por elegir Meli Nails. Seguí sumando visitas para el próximo 20%.</p></div>'}
- else{rewardHtml='<div class="club-reward"><b>Te faltan '+remaining+' visita(s)</b><p>Al completar cuatro turnos realizados, recibís un 20% de descuento válido durante 30 días.</p></div>'}
- target.innerHTML='<div class="club-progress">'+steps+'</div><p><b>'+visits+' de 4 visitas en tu tarjeta actual.</b> Las visitas se acreditan cuando Meli marca el turno como realizado.</p>'+rewardHtml;
+  const target=document.getElementById('clubProgressResult');if(!target)return;
+  clubProgressData=data||null;
+  const total=Number(data?.total_visits||0),available=Number(data?.available_rewards||0);
+  const visits=available>0&&total>0&&total%4===0?4:Number(data?.cycle_visits||0);
+  const remaining=visits===4?0:Number(data?.visits_to_reward||4);
+  const steps=[1,2,3,4].map(n=>'<div class="club-step '+(n<=visits?'done':'')+'">'+(n<=visits?'✓':'♡')+'<br>Visita '+n+'</div>').join('');
+  const rewards=Array.isArray(data?.rewards)?data.rewards:[];
+  let rewardHtml='';
+  if(available>0)rewardHtml='<div class="club-reward"><strong>20% OFF</strong><b>¡Tu recompensa está disponible!</b><p>Podés aplicarla directamente al reservar tu próximo turno desde esta página. No tiene vencimiento.</p><button class="btn small" type="button" onclick="go(\'booking\')">Reservar con mi beneficio</button></div>';
+  else if(rewards.some(r=>r.redeemed_at))rewardHtml='<div class="club-reward"><b>¡Ya usaste tu recompensa!</b><p>Gracias por elegir Meli Nails. Seguí sumando visitas para el próximo 20%.</p></div>';
+  else rewardHtml='<div class="club-reward"><b>Te faltan '+remaining+' '+(remaining===1?'visita':'visitas')+'</b><p>Al completar cuatro turnos realizados, recibís un 20% de descuento sin vencimiento.</p></div>';
+  const history=rewards.length?'<div class="club-history"><b>Historial de recompensas</b>'+rewards.map(r=>'<div class="club-history-row"><span>Recompensa · ciclo '+Number(r.cycle_number||0)+'</span><b>'+(r.redeemed_at?'Utilizada':r.available?'Disponible':'—')+'</b></div>').join('')+'</div>':'';
+  target.innerHTML='<div class="club-progress">'+steps+'</div><p><b>'+total+' visitas realizadas.</b> Las visitas se acreditan cuando Meli marca el turno como realizado.</p>'+rewardHtml+history;
+  updateSummary();
 }
-async function lookupClubProgress(){
- const input=document.getElementById('clubBookingCode'),button=document.getElementById('clubLookupButton'),target=document.getElementById('clubProgressResult');
- const code=String(input?.value||'').trim().toUpperCase();if(!code){showToast('Ingresá el código de tu reserva.');return}
- if(!window.MELI_DB){showToast('El sistema todavía se está conectando.');return}
- button.disabled=true;button.textContent='Consultando…';target.innerHTML='';
- try{const {data,error}=await window.MELI_DB.rpc('get_club_meli_progress',{p_code:code});if(error)throw error;renderClubProgress(data)}catch(error){target.innerHTML='<p class="club-reward">No encontramos ese código. Revisá que esté completo y volvé a intentar.</p>';console.warn('Club Meli:',error)}finally{button.disabled=false;button.textContent='Consultar mi Club Meli'}
+async function lookupClubProgress(codeOverride){
+  const input=document.getElementById('clubBookingCode'),button=document.getElementById('clubLookupButton'),target=document.getElementById('clubProgressResult');
+  const code=String(codeOverride||input?.value||clubBookingCode||'').trim().toUpperCase();
+  if(!code){showToast('Ingresá el código de tu reserva.');return}
+  if(!window.MELI_DB){showToast('El sistema todavía se está conectando.');return}
+  clubBookingCode=code;try{localStorage.setItem('meli-club-booking-code',code)}catch{}
+  if(input)input.value=code;
+  if(button){button.disabled=true;button.textContent='Consultando…'}if(target)target.innerHTML='';
+  try{const {data,error}=await window.MELI_DB.rpc('get_club_meli_progress',{p_code:code});if(error)throw error;renderClubProgress(data)}
+  catch(error){clubProgressData=null;updateSummary();if(target)target.innerHTML='<p class="club-reward">No encontramos ese código. Revisá que esté completo y volvé a intentar.</p>';console.warn('Club Meli:',error)}
+  finally{if(button){button.disabled=false;button.textContent='Consultar mi Club Meli'}}
 }
+function toggleClubReward(checked){clubUseReward=!!checked&&Number(clubProgressData?.available_rewards||0)>0;updateSummary();}
+
 function go(to){
   const allowed=["home","catalog","booking","profile","club","confirmation"];
   if(!allowed.includes(to))to="home";
@@ -1440,6 +1479,8 @@ function go(to){
   document.querySelectorAll(".nav-item").forEach(el=>el.classList.toggle("active",el.dataset.page===to));
   if(to==="booking")renderBooking();
   else if(to==="catalog")renderCatalog();
+  else if(to==="club"){const saved=clubBookingCode||localStorage.getItem("meli-club-booking-code")||"";if(saved)void lookupClubProgress(saved)}
+  else if(to==="booking"&&clubBookingCode&&!clubProgressData)void lookupClubProgress(clubBookingCode);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function openModal(html){document.getElementById("modalBody").innerHTML=html;document.getElementById("modal").classList.add("open")}

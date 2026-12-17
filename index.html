@@ -1283,6 +1283,7 @@ async function sendMeliBookingEmail(details){
   base_price:money(details.basePrice),
   total_price:money(details.price),
   deposit:money(details.deposit),
+   discount_amount:money(details.discountAmount||0),
   booking_date:details.dateLabel,
   booking_time:details.time,
   location:details.location,
@@ -1477,10 +1478,9 @@ function go(to){
   page=to;
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("active",el.id==="view-"+to));
   document.querySelectorAll(".nav-item").forEach(el=>el.classList.toggle("active",el.dataset.page===to));
-  if(to==="booking")renderBooking();
+  if(to==="booking"){renderBooking();if(clubBookingCode&&!clubProgressData)void lookupClubProgress(clubBookingCode)}
   else if(to==="catalog")renderCatalog();
   else if(to==="club"){const saved=clubBookingCode||localStorage.getItem("meli-club-booking-code")||"";if(saved)void lookupClubProgress(saved)}
-  else if(to==="booking"&&clubBookingCode&&!clubProgressData)void lookupClubProgress(clubBookingCode);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function openModal(html){document.getElementById("modalBody").innerHTML=html;document.getElementById("modal").classList.add("open")}

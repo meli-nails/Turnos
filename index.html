@@ -1448,8 +1448,7 @@ function renderClubProgress(data){
   const rewards=Array.isArray(data?.rewards)?data.rewards:[];
   let rewardHtml='';
   if(available>0)rewardHtml='<div class="club-reward"><strong>20% OFF</strong><b>¡Tu recompensa está disponible!</b><p>Podés aplicarla directamente al reservar tu próximo turno desde esta página. No tiene vencimiento.</p><button class="btn small" type="button" onclick="go(\'booking\')">Reservar con mi beneficio</button></div>';
-  else if(rewards.some(r=>r.redeemed_at))rewardHtml='<div class="club-reward"><b>¡Ya usaste tu recompensa!</b><p>Gracias por elegir Meli Nails. Seguí sumando visitas para el próximo 20%.</p></div>';
-  else rewardHtml='<div class="club-reward"><b>Te faltan '+remaining+' '+(remaining===1?'visita':'visitas')+'</b><p>Al completar cuatro turnos realizados, recibís un 20% de descuento sin vencimiento.</p></div>';
+  else rewardHtml='<div class="club-reward"><b>Te faltan '+remaining+' '+(remaining===1?'visita':'visitas')+' para el próximo premio</b><p>'+(rewards.some(r=>r.redeemed_at)?'Tu recompensa anterior ya fue utilizada. ':'')+'Al completar cuatro turnos realizados, recibís un 20% de descuento sin vencimiento.</p></div>';
   const history=rewards.length?'<div class="club-history"><b>Historial de recompensas</b>'+rewards.map(r=>'<div class="club-history-row"><span>Recompensa · ciclo '+Number(r.cycle_number||0)+'</span><b>'+(r.redeemed_at?'Utilizada':r.available?'Disponible':'—')+'</b></div>').join('')+'</div>':'';
   target.innerHTML='<div class="club-progress">'+steps+'</div><p><b>'+total+' visitas realizadas.</b> Las visitas se acreditan cuando Meli marca el turno como realizado.</p>'+rewardHtml+history;
   updateSummary();

@@ -1013,7 +1013,6 @@ window.MELI_EMAILJS_CONFIG = {
     <button type="button" onclick="go('home')">Inicio</button>
     <button type="button" onclick="go('booking')">Reservar mi turno</button>
     <button type="button" onclick="go('catalog')">Diseños</button>
-    <button type="button" onclick="go('profile')">Conoceme</button>
   </nav>
 </header>
 <main class="main">
@@ -1050,17 +1049,13 @@ window.MELI_EMAILJS_CONFIG = {
   <label id="clubRewardToggle" class="club-booking-toggle" hidden><input id="clubUseReward" type="checkbox" onchange="toggleClubReward(this.checked)"><span><b>Usar mi recompensa del 20%</b><br>Se descuenta del servicio o diseño. Los extras no tienen descuento.</span></label>
   <div style="font-size:10px;color:#8c7779">El total incluye los extras seleccionados. El traslado a domicilio se acuerda aparte. Seña estimada: <b id="sumDeposit">—</b></div><button class="btn" id="bookingSubmit" onclick="submitBooking()" type="button" disabled>Enviar solicitud por WhatsApp</button><p style="font-size:9px;line-height:1.5;color:#8c7779;margin:12px 0 0;text-align:center">Al tocar el botón se abrirá wa.me con el mensaje completo. En WhatsApp, tocá “Enviar” para mandárselo a Meli.</p></aside></div>
 </section>
-<section class="view" id="view-profile">
- <div class="page-intro"><div><div class="eyebrow">Detrás de cada detalle</div><h1 class="display">Un gusto, soy Meli.</h1><p>Manicurista y coleccionista de pequeños momentos bonitos.</p></div></div>
- <div class="section-head"><div><div class="eyebrow">Un poquito de inspiración</div><h2>Mi trabajo, en detalle</h2></div></div><div class="gallery" id="profileGallery"></div>
-</section>
 <section class="view" id="view-club"><div class="page-intro"><div><div class="eyebrow">Un mimo por elegirnos</div><h1 class="display">Club Meli</h1><p>Cada cuatro turnos realizados, recibís un 20% de descuento para tu próxima visita. Tu premio no tiene vencimiento.</p></div></div><div class="club-card"><div class="club-card-brand">Meli Nails <span>CLUB DE CLIENTAS</span></div><h2>Tus visitas tienen recompensa.</h2><p>Ingresá el código de una reserva que hayas realizado para consultar tu progreso y tus beneficios. Encontrás el código en la confirmación y en el mensaje de WhatsApp. Para usar el descuento, reservá con el mismo número de WhatsApp.</p><div class="field"><label for="clubBookingCode">Código de tu reserva</label><input id="clubBookingCode" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: A1B2C3D4E5F6"></div><button class="btn" type="button" id="clubLookupButton" onclick="lookupClubProgress()">Consultar mi Club Meli</button><div id="clubProgressResult" aria-live="polite"></div></div></section><section class="view" id="view-confirmation"><div style="max-width:570px;margin:55px auto;text-align:center"><div class="confirmation-mark">✓</div><div class="eyebrow">Qué lindo plan</div><h1 class="display" style="font-size:42px;margin:12px 0">¡Tu solicitud está registrada!</h1><p style="color:var(--muted);font-size:13px">Tu solicitud quedó guardada en el sistema. Se abrirá WhatsApp para avisarle a Meli; revisá el mensaje y tocá “Enviar”.</p><div class="confirm-card" id="confirmationSummary"></div><div class="confirm-actions"><button type="button" class="btn secondary" onclick="go('booking')">Elegir otro turno</button><button type="button" class="btn" onclick="go('home')">Volver al inicio</button></div></div></section>
 </main>
 <nav class="bottom-nav" aria-label="Navegación principal">
  <button type="button" class="nav-item active" data-page="home" onclick="go('home')"><span class="icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Inicio</span></button>
  <button type="button" class="nav-item" data-page="catalog" onclick="go('catalog')"><span class="icon"><svg viewBox="0 0 24 24"><path d="m6 3 6 4 6-4 3 4-3 14H6L3 7zM6 8h12M9 12h.01M15 12h.01"/></svg></span><span>Catálogo</span></button>
  <button type="button" class="nav-item" data-page="booking" onclick="go('booking')"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 4h2m3 0h2m-7 3h2"/></svg></span><span>Reservar</span></button>
- <button type="button" class="nav-item" data-page="profile" onclick="go('profile')"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Perfil</span></button><button type="button" class="nav-item" data-page="club" onclick="go('club')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span><span>Club Meli</span></button>
+<button type="button" class="nav-item" data-page="club" onclick="go('club')"><span class="icon"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span><span>Club Meli</span></button>
 </nav>
 </div>
 <div class="toast" id="toast"></div><div class="modal-backdrop" id="modal"><div class="modal" id="modalBody"></div></div>
@@ -1468,7 +1463,7 @@ async function lookupClubProgress(codeOverride){
 function toggleClubReward(checked){clubUseReward=!!checked&&Number(clubProgressData?.available_rewards||0)>0;updateSummary();}
 
 function go(to){
-  const allowed=["home","catalog","booking","profile","club","confirmation"];
+  const allowed=["home","catalog","booking","club","confirmation"];
   if(!allowed.includes(to))to="home";
   const menu=document.getElementById("mobileMenu");
   const trigger=document.querySelector(".mobile-menu-toggle");
@@ -1487,7 +1482,7 @@ function closeModal(){document.getElementById("modal").classList.remove("open")}
 function showToast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400)}
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-renderHomeServices();renderGallery("homeGallery",[0,1,2,3]);renderGallery("profileGallery",[1,4,6]);renderCatalog();renderBooking();
+renderHomeServices();renderGallery("homeGallery",[0,1,2,3]);renderCatalog();renderBooking();
 </script>
 <script>
 // Fotos de Unsplash (licencia Unsplash; las imágenes se cargan desde la web).
@@ -1501,9 +1496,7 @@ const remoteNailPhotos={
 };
 Object.assign(PHOTO_DATA,remoteNailPhotos);
 document.getElementById("heroPhoto").src=PHOTO_DATA.hero;
-document.getElementById("profilePhoto").src=PHOTO_DATA.hero;
 renderGallery("homeGallery",[0,1,2,3]);
-renderGallery("profileGallery",[1,4,6]);
 renderCatalog();
 renderBooking();
 document.querySelectorAll(".photo-art").forEach(img=>{
@@ -1573,14 +1566,14 @@ document.querySelectorAll(".photo-art").forEach(img=>{
   }
   selectedTime="";bookingCreated=false;
   dbReady=true;
-  renderHomeServices();renderGallery("homeGallery",[0,1,2,3]);renderGallery("profileGallery",[1,2,0]);
+  renderHomeServices();renderGallery("homeGallery",[0,1,2,3]);
   renderCatalog();renderBooking();updateSummary();syncBookingButton();
  }catch(error){setCatalogError(error);}
 })();
 
 /* Animaciones de aparición al entrar en pantalla. Los elementos nuevos también se animan. */
 (()=>{
- const selectors='.hero-copy,.hero-picture,.section,.service-line,.look,.about-band,.quote,.page-intro,.catalog-card,.booking-card,.booking-aside,.profile-hero,.profile-copy';
+ const selectors='.hero-copy,.hero-picture,.section,.service-line,.look,.about-band,.quote,.page-intro,.catalog-card,.booking-card,.booking-aside,';
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce)return;
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{

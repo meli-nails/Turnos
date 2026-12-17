@@ -1368,6 +1368,10 @@ async function submitBooking(){
     ["Total",money(price)],
     ["Seña estimada",money(deposit)]
    ].map(([label,value])=>`<div class="summary-row"><span>${meliEsc(label)}</span><strong>${meliEsc(value)}</strong></div>`).join("");
+   const clubCta=document.createElement("button");
+   clubCta.type="button";clubCta.className="btn";clubCta.textContent="Ver mi progreso en Club Meli";
+   clubCta.addEventListener("click",()=>{const codeInput=document.getElementById("clubBookingCode");if(codeInput)codeInput.value=bookingCode;go("club");lookupClubProgress()});
+   confirmation.appendChild(clubCta);
   }
   go("confirmation");
   showToast(`Solicitud ${bookingCode} registrada. Abriendo WhatsApp…`);

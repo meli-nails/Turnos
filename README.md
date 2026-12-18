@@ -71,3 +71,20 @@ El panel permite subir JPG, PNG y WebP de hasta 5 MB al bucket público `media`.
 - Todas las pruebas de reservas se revirtieron: no quedaron reservas ni recompensas de prueba en la base.
 
 La prueba final de una reserva real debe hacerse desde la web publicada con una reserva que quieras registrar; el envío genera una fila real en `bookings`.
+
+
+## Documentación legal y seguridad
+
+Se agregaron páginas informativas independientes en la raíz del sitio:
+- `terminos.html`: términos, pagos y propiedad intelectual.
+- `reservas-y-cancelaciones.html`: anticipo del 30%, reprogramaciones y cancelaciones.
+- `privacidad.html`: datos, finalidades, proveedores y derechos.
+- `cookies.html`: cookies y almacenamiento local/de sesión.
+- `atencion-y-reclamos.html`: canal de atención.
+- `arrepentimiento.html`: página independiente para iniciar solicitudes de arrepentimiento o baja.
+
+Estas páginas no se enlazan desde la navegación de `index.html`, para conservar la interfaz existente. La página de arrepentimiento independiente no sustituye el enlace visible de acceso destacado que exige la normativa para los proveedores alcanzados; esa adecuación de la página principal queda pendiente porque requiere un cambio visible.
+
+La página pública incorpora un campo honeypot invisible para filtrar bots básicos y captura de errores no controlados en consola sin registrar datos personales. El backend ya aplica un límite de 15 solicitudes web cada 10 minutos y un máximo de 3 reservas pendientes futuras por teléfono.
+
+Se registró la migración `20261218025741_revoke_legacy_public_security_definer_rpcs.sql`, que revoca permisos de ejecución anónima de cuatro RPC heredadas no utilizadas por las pantallas actuales. Se mantienen habilitadas las RPC actuales de reservas y disponibilidad.

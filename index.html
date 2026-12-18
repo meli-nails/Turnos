@@ -1109,7 +1109,7 @@ window.MELI_EMAILJS_CONFIG = {
     <div class="booking-card"><h3>04 · ¿Qué día te viene bien?</h3><div class="calendar-top"><button type="button" id="calendarPrev" class="month-btn" onclick="changeMonth(-1)">‹</button><b id="monthLabel"></b><button type="button" class="month-btn" onclick="changeMonth(1)">›</button></div><div class="week"><span>LU</span><span>MA</span><span>MI</span><span>JU</span><span>VI</span><span>SÁ</span><span>DO</span></div><div class="dates" id="calendarDates"></div></div>
     <div class="booking-card"><h3>05 · Elegí un horario</h3><p style="font-size:11px;color:var(--muted);margin:-8px 0 14px">Los horarios que aparecen están verificados en tiempo real.</p><div class="times" id="timeOptions"></div></div>
     <div class="booking-card"><h3>06 · ¿Dónde querés atenderte?</h3><div class="field"><label for="serviceLocation">Modalidad de atención</label><select id="serviceLocation" onchange="setLocation(this.value)"><option value="En el espacio de Meli">En el espacio de Meli</option><option value="A domicilio">A domicilio (en mi casa)</option></select><small id="homeVisitNotice" style="display:none;color:#8c7779;line-height:1.6">El adicional por traslado se conversa con Meli según la zona. Como referencia, puede ser de $3.000 a $5.000 y no se suma automáticamente al total.</small></div></div>
-    <div class="booking-card"><h3>07 · Tus datos</h3><div class="field"><label for="clientName">Tu nombre</label><input id="clientName" placeholder="¿Cómo te llamás?"></div><div class="field"><label for="clientPhone">WhatsApp</label><input id="clientPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ingresá tu número con código de área"></div><div class="field"><label for="clientNote">¿Algo que quieras contarme?</label><textarea id="clientNote" placeholder="Alergias u otro detalle importante..."></textarea></div></div>
+    <div class="booking-card"><h3>07 · Tus datos</h3><div class="field"><label for="clientName">Tu nombre</label><input id="clientName" placeholder="¿Cómo te llamás?"></div><div class="field"><label for="clientPhone">WhatsApp</label><input id="clientPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ingresá tu número con código de área"></div><div class="field"><label for="clientNote">¿Algo que quieras contarme?</label><textarea id="clientNote" placeholder="Alergias u otro detalle importante..."></textarea></div><div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label for="bookingWebsite">Dejá este campo vacío</label><input id="bookingWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div></div>
   </div>
   <aside class="booking-aside"><h3>Tu cita, en resumen</h3><div class="summary-row"><span>Servicios / diseño</span><strong id="sumService">Elegí hasta 2 servicios o un diseño</strong></div><div class="summary-row"><span>Extras</span><strong id="sumExtras">Ninguno</strong></div><div class="summary-row"><span>Fecha</span><strong id="sumDate">Elegí un día</strong></div><div class="summary-row"><span>Horario</span><strong id="sumTime">Elegí un horario</strong></div><div class="summary-row"><span>Atención</span><strong id="sumLocation">En el espacio de Meli</strong></div><div class="summary-total"><span>Total</span><span id="sumPrice">$16.000</span></div>
   <div class="summary-row" id="sumClubDiscountRow" style="display:none"><span>Descuento Club Meli</span><strong id="sumClubDiscount">—</strong></div>
@@ -1174,6 +1174,19 @@ let clubBookingCode=getStore("meli-club-booking-code","");
 let clubProgressData=null;
 let clubUseReward=false;
 const money=n=>"$"+Number(n).toLocaleString("es-AR");
+// Registro local y sanitizado de fallos globales; no se incluyen nombres, teléfonos ni observaciones.
+window.addEventListener("error",(event)=>{
+ console.error("[Meli Nails] Error no controlado en la interfaz.",{
+  message:String(event.message||"Error").slice(0,180),
+  source:String(event.filename||"").split("/").pop(),
+  line:Number(event.lineno)||0
+ });
+});
+window.addEventListener("unhandledrejection",(event)=>{
+ const reason=event.reason;
+ const type=reason&&typeof reason==="object"?String(reason.name||"Error"):"Error";
+ console.error("[Meli Nails] Promesa rechazada sin gestionar.",{type});
+});
 function meliEsc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));}
 function meliImageSource(url,tone="french"){const fallback=PHOTO_DATA[tone]||PHOTO_DATA.hero,raw=String(url||"").trim();if(!raw)return fallback;try{if(/^https?:\/\//i.test(raw)){const parsed=new URL(raw);return parsed.href;}const base=new URL('.',location.href),relative=raw.replace(/^\/+/,''),parsed=new URL(relative,base);if(parsed.origin===location.origin)return parsed.href;}catch{}return fallback;}
 function art(tone="french",imageUrl=""){const labels={french:"manicura francesa",pink:"nail art rosa",nude:"manicura nude",cherry:"diseño cereza",hero:"manicura delicada"},fallback=PHOTO_DATA[tone]||PHOTO_DATA.hero;return `<img class="photo-art" src="${meliEsc(meliImageSource(imageUrl,tone))}" onerror="this.onerror=null;this.src='${meliEsc(fallback)}'" alt="${meliEsc(labels[tone]||"diseño de uñas")}" loading="lazy">`}
@@ -1362,6 +1375,8 @@ async function sendMeliBookingEmail(details){
 }
 async function submitBooking(){
  if(bookingSubmitting||bookingCreated)return;
+ // Campo honeypot invisible: detiene envíos automatizados básicos sin afectar la interfaz.
+ if(document.getElementById("bookingWebsite")?.value?.trim())return;
  const name=document.getElementById("clientName")?.value.trim()||"";
  const phone=document.getElementById("clientPhone")?.value.trim()||"";
  const notes=document.getElementById("clientNote")?.value.trim()||"";

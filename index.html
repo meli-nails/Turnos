@@ -1599,6 +1599,7 @@ function go(to){
   if(to==="booking"){renderBooking();if(clubBookingCode&&!clubProgressData)void lookupClubProgress(clubBookingCode)}
   else if(to==="catalog")renderCatalog();
   else if(to==="club"){const saved=clubBookingCode||getStore("meli-club-booking-code","")||"";if(saved)void lookupClubProgress(saved)}
+  requestAnimationFrame(()=>window.MeliReveal?.(document.getElementById("view-"+to)));
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function openModal(html){document.getElementById("modalBody").innerHTML=html;document.getElementById("modal").classList.add("open")}
@@ -1695,20 +1696,27 @@ document.querySelectorAll(".photo-art").forEach(img=>{
  }catch(error){setCatalogError(error);}
 })();
 
-/* Animaciones de aparición al entrar en pantalla. Los elementos nuevos también se animan. */
+/* Aparición progresiva al desplazarse. También contempla las vistas que se abren dinámicamente. */
 (()=>{
- const selectors='.hero-copy,.hero-picture,.section,.service-line,.look,.about-band,.quote,.page-intro,.catalog-card,.booking-card,.booking-aside,';
+ const selectors='.hero-copy,.hero-picture,.hero-buttons,.hero-note,.section,.section-head,.service-strip,.service-line,.gallery,.look,.about-band,.about-visual,.quote,.social-prompt,.home-document-links,.page-intro,.filters,.catalog-grid,.catalog-card,.booking-layout,.booking-card,.booking-aside,.profile-hero';
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce)return;
+ if(!('IntersectionObserver' in window))return;
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){entry.target.classList.add('mn-visible');observer.unobserve(entry.target)}
  }),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
  const prepare=root=>{
-  if(root.nodeType!==1)return;
+  if(!root||root.nodeType!==1)return;
   const nodes=[];if(root.matches?.(selectors))nodes.push(root);
   root.querySelectorAll?.(selectors).forEach(node=>nodes.push(node));
-  nodes.forEach((node,index)=>{if(node.classList.contains('mn-reveal'))return;node.classList.add('mn-reveal');if(node.matches('.service-line,.look,.catalog-card'))node.classList.add('mn-delay-'+((index%3)+1));observer.observe(node)});
+  nodes.forEach((node,index)=>{
+   if(node.classList.contains('mn-visible'))return;
+   node.classList.add('mn-reveal');
+   if(node.matches('.service-line,.look,.catalog-card'))node.classList.add('mn-delay-'+((index%3)+1));
+   observer.observe(node);
+  });
  };
+ window.MeliReveal=prepare;
  prepare(document.documentElement);
  new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(prepare))).observe(document.body,{childList:true,subtree:true});
 })();

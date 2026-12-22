@@ -1241,14 +1241,23 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
 }
 
 
-/* Bajar ligeramente el esmalte en la sección de presentación móvil. */
+/* Posicionar el esmalte más abajo y ampliarlo sin recortarlo en móvil. */
 @media(max-width:680px){
+  #view-home .about-band{
+    overflow:visible!important;
+  }
   #view-home .about-band .about-visual{
-    overflow:hidden;
+    height:235px!important;
+    min-height:235px!important;
+    max-height:none!important;
+    margin-bottom:45px!important;
+    overflow:visible!important;
   }
   #view-home .about-band .about-bottle{
-    bottom:-20px!important;
-    height:230px!important;
+    bottom:-45px!important;
+    width:clamp(160px,46vw,195px)!important;
+    max-width:55%!important;
+    height:245px!important;
     max-height:none!important;
     object-fit:contain!important;
     object-position:right bottom!important;

@@ -89,14 +89,9 @@
  .booking-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding-bottom:20px}
  .booking-main{display:contents}
  .booking-card{grid-column:1;padding:17px;margin:4px 0;border-radius:17px;background:#fffdfc;box-shadow:0 5px 14px #8c53610b}
- .booking-card:nth-child(4){order:1}
- .booking-card:nth-child(5){order:2}
- .booking-card:nth-child(1){order:3}
- .booking-card:nth-child(2){order:4}
- .booking-card:nth-child(3){order:5}
- .booking-card:nth-child(6){order:6}
- .booking-card:nth-child(7){order:7}
- .booking-aside{position:static;grid-column:1;order:8;padding:18px;background:#f8e9eb;border-radius:18px}
+ /* En móvil, respetar el orden numerado del formulario de reserva: 01 a 08. */
+ .booking-card{order:initial}
+ .booking-aside{position:static;grid-column:1;order:9;padding:18px;background:#f8e9eb;border-radius:18px}
  .booking-aside .summary-row{display:flex;padding:8px 0}
  .booking-aside h3{font-size:14px;margin-bottom:8px}
  .booking-aside .summary-total{padding:12px 0 3px}

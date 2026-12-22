@@ -1254,7 +1254,7 @@ html,body{
   margin-inline:auto;
 }
 .main,.view,.section,.hero,.about-band,.about-visual,
-.gallery,.service-strip,.booking-layout,.booking-main,
+.gallery,.booking-layout,.booking-main,
 .booking-aside,.catalog-grid{
   min-width:0;
   max-width:100%;
@@ -1276,18 +1276,19 @@ img,video,canvas,svg{
     padding-left:17px;
     padding-right:17px;
   }
-  #view-home .gallery,
-  #view-home .service-strip{
+  #view-home .gallery{
     width:100%;
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-  #view-home .gallery>*,
-  #view-home .service-strip>*{
+  #view-home .gallery>*{
     min-width:0;
   }
   #view-home .about-band{
-    width:auto;
+    box-sizing:border-box;
+    width:calc(100% - 16px);
     max-width:100%;
+    margin-left:auto!important;
+    margin-right:auto!important;
   }
 }
 

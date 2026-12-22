@@ -1241,15 +1241,17 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
 }
 
 
-/* Mostrar completa la imagen de portada en móvil, sin recortar su borde inferior. */
+/* Evitar que se recorte la parte inferior del esmalte en la sección de presentación móvil. */
 @media(max-width:680px){
-  #view-home .hero-picture .photo-art{
-    object-fit:contain!important;
-    object-position:center center!important;
-    background:#faeeee;
+  #view-home .about-band .about-visual{
+    overflow:hidden;
   }
-  #view-home .hero-picture{
-    background:#faeeee;
+  #view-home .about-band .about-bottle{
+    bottom:0!important;
+    height:230px!important;
+    max-height:none!important;
+    object-fit:contain!important;
+    object-position:right bottom!important;
   }
 }
 </style>

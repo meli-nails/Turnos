@@ -1101,6 +1101,140 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   object-fit:contain!important;
 }
 
+
+/* Composición exclusiva de escritorio: la vista móvil queda intacta */
+@media (min-width:681px){
+  .shell{
+    width:100%;
+    max-width:1440px;
+    margin-inline:auto;
+  }
+  .main{
+    width:100%;
+    max-width:1360px;
+    margin-inline:auto;
+    padding-left:clamp(34px,5.2vw,78px);
+    padding-right:clamp(34px,5.2vw,78px);
+    padding-bottom:88px;
+  }
+  #view-home .hero{
+    grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);
+    gap:clamp(38px,6vw,88px);
+    min-height:570px;
+    padding:54px 0 68px;
+  }
+  #view-home .hero-copy{
+    width:100%;
+    max-width:540px;
+    justify-self:center;
+  }
+  #view-home .hero-picture{
+    width:100%;
+    height:clamp(440px,42vw,560px);
+    min-height:440px;
+    max-width:560px;
+    justify-self:end;
+  }
+  #view-home .section{
+    padding-top:58px;
+    padding-bottom:58px;
+  }
+  #view-home .section-head{
+    align-items:center;
+    margin-bottom:28px;
+  }
+  #view-home .service-strip{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  #view-home .service-line{
+    min-width:0;
+    padding:24px 20px;
+    gap:16px;
+  }
+  #view-home .service-line:not(:first-child){
+    padding-left:22px;
+  }
+  #view-home .gallery{
+    position:relative;
+    isolation:isolate;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:22px;
+    align-items:start;
+    background:transparent;
+  }
+  #view-home .look{
+    position:relative;
+    z-index:1;
+    min-width:0;
+  }
+  #view-home .look-img{
+    width:100%;
+    height:clamp(230px,23vw,315px);
+    border-radius:17px;
+    overflow:hidden;
+    background:#f1dadd;
+  }
+  #view-home .look-img .photo-art{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+  }
+  #view-home .look-info{
+    gap:10px;
+    padding:13px 3px;
+  }
+  #view-home .look-info b{
+    font-size:13px;
+    line-height:1.4;
+  }
+  #view-home .about-band{
+    grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+    gap:clamp(28px,4vw,58px);
+    padding:clamp(32px,4vw,54px);
+    margin:42px 0 0;
+    overflow:hidden;
+  }
+  #view-home .about-visual{
+    min-width:0;
+    justify-content:center;
+  }
+  #view-home .about-band p{
+    max-width:560px;
+    font-size:15px;
+    line-height:1.85;
+  }
+  #view-home .booking-invitation{
+    padding-top:40px!important;
+    text-align:center;
+  }
+  #view-home .booking-invitation .section-head{
+    justify-content:center;
+  }
+  #view-home .next-visit-heading{
+    width:min(100%,520px);
+    margin-inline:auto;
+    object-position:center;
+  }
+  #view-home .social-prompt{
+    display:flex;
+    justify-content:center;
+    padding:18px 0 24px;
+  }
+  #view-home .social-prompt img{
+    width:min(100%,360px);
+  }
+  #view-home .home-document-links{
+    justify-content:center;
+    gap:14px 22px;
+    padding:24px 0 12px;
+  }
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

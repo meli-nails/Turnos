@@ -1083,7 +1083,14 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   justify-content:center!important;
   line-height:0!important;
 }
-.about-image-button img,
+.about-image-button img{
+  display:block!important;
+  height:60px!important;
+  width:auto!important;
+  max-width:min(78vw,260px)!important;
+  max-height:60px!important;
+  object-fit:contain!important;
+}
 .social-prompt a img,
 .hero-buttons .image-cta img{
   display:block!important;

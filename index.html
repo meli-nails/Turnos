@@ -1245,6 +1245,18 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
   }
 }
 
+
+/* Mostrar completa la imagen de portada en móvil, sin recortar su borde inferior. */
+@media(max-width:680px){
+  #view-home .hero-picture .photo-art{
+    object-fit:contain!important;
+    object-position:center center!important;
+    background:#faeeee;
+  }
+  #view-home .hero-picture{
+    background:#faeeee;
+  }
+}
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

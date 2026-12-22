@@ -1509,10 +1509,11 @@ async function loadAvailableDays(){
 async function loadAvailableSlots(showError=false){
  const requestId=++availabilityRequestId;
  availableSlots=[];BOOKING_HOURS=[];availabilityLoading=true;renderTimes();syncBookingButton();
- if(!dbReady||!selectedDate){availabilityLoading=false;renderTimes();syncBookingButton();return;}
+ if(!dbReady){availabilityLoading=false;renderTimes();syncBookingButton();return;}
  const selected=getSelectedRpcOption();
  if(!selected.p_service_ids.length&&!selected.p_design_id){availabilityLoading=false;availableDays=[];availableDaysReady=false;renderCalendar();renderTimes();syncBookingButton();return;}
  void loadAvailableDays();
+ if(!selectedDate){availabilityLoading=false;renderTimes();syncBookingButton();return;}
  try{
   const {data,error}=await window.MELI_DB.rpc("get_booking_slots_v3",{
    p_service_ids:selected.p_service_ids,p_design_id:selected.p_design_id,p_date:selectedDate

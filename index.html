@@ -1071,6 +1071,29 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
  .legal-consent-links{margin-left:0}
 }
 
+
+/* Igualar la altura de los tres botones gráficos principales */
+.about-image-button,
+.social-prompt a,
+.hero-buttons .image-cta{
+  height:50px!important;
+  min-height:50px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:0!important;
+}
+.about-image-button img,
+.social-prompt a img,
+.hero-buttons .image-cta img{
+  display:block!important;
+  height:50px!important;
+  width:auto!important;
+  max-width:min(78vw,260px)!important;
+  max-height:50px!important;
+  object-fit:contain!important;
+}
+
 </style>
 <!-- EmailJS: notificaciones de nuevas reservas -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>

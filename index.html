@@ -1302,9 +1302,10 @@ img,video,canvas,svg{
     position:relative!important;
     display:block!important;
     box-sizing:border-box!important;
-    width:100%!important;
-    max-width:100%!important;
+    width:calc(100% + 18px)!important;
+    max-width:none!important;
     min-width:0!important;
+    margin-right:-18px!important;
     height:220px!important;
     min-height:220px!important;
     max-height:220px!important;
@@ -1330,7 +1331,7 @@ img,video,canvas,svg{
     position:absolute!important;
     z-index:1!important;
     top:auto!important;
-    right:6px!important;
+    right:0!important;
     bottom:0!important;
     left:auto!important;
     display:block!important;

@@ -1893,7 +1893,7 @@ function renderClubProgress(data){
 async function lookupClubProgress(){
   const input=document.getElementById('clubBookingCode'),phoneInput=document.getElementById('clubBookingPhone'),button=document.getElementById('clubLookupButton'),target=document.getElementById('clubProgressResult');
   const code=String(input?.value||clubBookingCode||'').trim().toUpperCase();
-  const phone=String(phoneInput?.value||'').replace(/\\D/g,'');
+  const phone=String(phoneInput?.value||'').replace(/\D/g,'');
   if(!code){showToast('Ingresá el código de tu reserva.');return}
   if(phone.length<8||phone.length>15){showToast('Ingresá el WhatsApp usado al reservar.');return}
   if(!window.MELI_DB){showToast('El sistema todavía se está conectando.');return}

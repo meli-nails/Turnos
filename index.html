@@ -1430,7 +1430,7 @@ window.MELI_EMAILJS_CONFIG = {
   <label id="clubRewardToggle" class="club-booking-toggle" hidden><input id="clubUseReward" type="checkbox" onchange="toggleClubReward(this.checked)"><span><b>Usar mi recompensa del 20%</b><br>Se descuenta del servicio o diseño. Los extras no tienen descuento.</span></label>
   <div style="font-size:10px;color:#8c7779">El total incluye los extras seleccionados. El traslado a domicilio se acuerda aparte. Seña estimada: <b id="sumDeposit">—</b></div><button class="btn" id="bookingSubmit" onclick="submitBooking()" type="button" disabled>Enviar solicitud por WhatsApp</button><p style="font-size:9px;line-height:1.5;color:#8c7779;margin:12px 0 0;text-align:center">Al tocar el botón se abrirá wa.me con el mensaje completo. En WhatsApp, tocá “Enviar” para mandárselo a Meli.</p></aside></div>
 </section>
-<section class="view" id="view-club"><div class="page-intro"><div><div class="eyebrow">Un mimo por elegirnos</div><h1 class="display">Club Meli</h1><p>Cada cuatro turnos realizados, recibís un 20% de descuento para tu próxima visita. Tu premio no tiene vencimiento.</p></div></div><div class="club-card"><div class="club-card-brand">Meli Nails <span>CLUB DE CLIENTAS</span></div><h2>Tus visitas tienen recompensa.</h2><p>Ingresá el código de una reserva que hayas realizado para consultar tu progreso y tus beneficios. Encontrás el código en la confirmación y en el mensaje de WhatsApp. Para usar el descuento, reservá con el mismo número de WhatsApp.</p><div class="field"><label for="clubBookingCode">Código de tu reserva</label><input id="clubBookingCode" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: A1B2C3D4E5F6"></div><button class="btn" type="button" id="clubLookupButton" onclick="lookupClubProgress()">Consultar mi Club Meli</button><div id="clubProgressResult" aria-live="polite"></div></div></section><section class="view" id="view-confirmation"><div style="max-width:570px;margin:55px auto;text-align:center"><div class="confirmation-mark">✓</div><div class="eyebrow">Qué lindo plan</div><h1 class="display" style="font-size:42px;margin:12px 0">¡Tu solicitud está registrada!</h1><p style="color:var(--muted);font-size:13px">Tu solicitud quedó guardada en el sistema. Se abrirá WhatsApp para avisarle a Meli; revisá el mensaje y tocá “Enviar”.</p><div class="confirm-card" id="confirmationSummary"></div></div></section>
+<section class="view" id="view-club"><div class="page-intro"><div><div class="eyebrow">Un mimo por elegirnos</div><h1 class="display">Club Meli</h1><p>Cada cuatro turnos realizados, recibís un 20% de descuento para tu próxima visita. Tu premio no tiene vencimiento.</p></div></div><div class="club-card"><div class="club-card-brand">Meli Nails <span>CLUB DE CLIENTAS</span></div><h2>Tus visitas tienen recompensa.</h2><p>Ingresá el código de una reserva que hayas realizado para consultar tu progreso y tus beneficios. Encontrás el código en la confirmación y en el mensaje de WhatsApp. Para usar el descuento, reservá con el mismo número de WhatsApp.</p><div class="field"><label for="clubBookingCode">Código de tu reserva</label><input id="clubBookingCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="Ej.: MELI-482731"></div><div class="field"><label for="clubBookingPhone">WhatsApp de la reserva</label><input id="clubBookingPhone" type="tel" maxlength="20" autocomplete="tel" placeholder="Ingresá tu número de WhatsApp"></div><button class="btn" type="button" id="clubLookupButton" onclick="lookupClubProgress()">Consultar mi Club Meli</button><div id="clubProgressResult" aria-live="polite"></div></div></section><section class="view" id="view-confirmation"><div style="max-width:570px;margin:55px auto;text-align:center"><div class="confirmation-mark">✓</div><div class="eyebrow">Qué lindo plan</div><h1 class="display" style="font-size:42px;margin:12px 0">¡Tu solicitud está registrada!</h1><p style="color:var(--muted);font-size:13px">Tu solicitud quedó guardada en el sistema. Se abrirá WhatsApp para avisarle a Meli; revisá el mensaje y tocá “Enviar”.</p><div class="confirm-card" id="confirmationSummary"></div></div></section>
 </main>
 <nav class="bottom-nav" aria-label="Navegación principal">
  <button type="button" class="nav-item active" data-page="home" onclick="go('home')"><span class="icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Inicio</span></button>
@@ -1890,16 +1890,17 @@ function renderClubProgress(data){
   target.innerHTML='<div class="club-progress">'+steps+'</div><p><b>'+total+' visitas realizadas.</b> Las visitas se acreditan cuando Meli marca el turno como realizado.</p>'+rewardHtml+history;
   updateSummary();
 }
-async function lookupClubProgress(codeOverride){
-  const input=document.getElementById('clubBookingCode'),button=document.getElementById('clubLookupButton'),target=document.getElementById('clubProgressResult');
-  const code=String(codeOverride||input?.value||clubBookingCode||'').trim().toUpperCase();
+async function lookupClubProgress(){
+  const input=document.getElementById('clubBookingCode'),phoneInput=document.getElementById('clubBookingPhone'),button=document.getElementById('clubLookupButton'),target=document.getElementById('clubProgressResult');
+  const code=String(input?.value||clubBookingCode||'').trim().toUpperCase();
+  const phone=String(phoneInput?.value||'').replace(/\\D/g,'');
   if(!code){showToast('Ingresá el código de tu reserva.');return}
+  if(phone.length<8||phone.length>15){showToast('Ingresá el WhatsApp usado al reservar.');return}
   if(!window.MELI_DB){showToast('El sistema todavía se está conectando.');return}
   clubBookingCode=code;try{localStorage.setItem('meli-club-booking-code',JSON.stringify(code))}catch{}
-  if(input)input.value=code;
   if(button){button.disabled=true;button.textContent='Consultando…'}if(target)target.innerHTML='';
-  try{const {data,error}=await window.MELI_DB.rpc('get_club_meli_progress',{p_code:code});if(error)throw error;renderClubProgress(data)}
-  catch(error){clubProgressData=null;updateSummary();if(target)target.innerHTML='<p class="club-reward">No encontramos ese código. Revisá que esté completo y volvé a intentar.</p>';console.warn('Club Meli:',error)}
+  try{const {data,error}=await window.MELI_DB.rpc('get_club_meli_progress_v2',{p_code:code,p_phone:phone});if(error)throw error;renderClubProgress(data)}
+  catch(error){clubProgressData=null;updateSummary();if(target)target.innerHTML='<p class="club-reward">No encontramos una reserva asociada a ese código y WhatsApp. Revisá los datos e intentá nuevamente.</p>';console.warn('Club Meli:',error)}
   finally{if(button){button.disabled=false;button.textContent='Consultar mi Club Meli'}}
 }
 function toggleClubReward(checked){clubUseReward=!!checked&&Number(clubProgressData?.available_rewards||0)>0;updateSummary();}
@@ -1914,9 +1915,9 @@ function go(to){
   page=to;
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("active",el.id==="view-"+to));
   document.querySelectorAll(".nav-item").forEach(el=>el.classList.toggle("active",el.dataset.page===to));
-  if(to==="booking"){renderBooking();if(clubBookingCode&&!clubProgressData)void lookupClubProgress(clubBookingCode)}
+  if(to==="booking"){renderBooking()}
   else if(to==="catalog")renderCatalog();
-  else if(to==="club"){const saved=clubBookingCode||getStore("meli-club-booking-code","")||"";if(saved)void lookupClubProgress(saved)}
+  else if(to==="club"){const saved=clubBookingCode||getStore("meli-club-booking-code","")||"";const input=document.getElementById("clubBookingCode");if(saved&&input)input.value=saved}
   requestAnimationFrame(()=>window.MeliReveal?.(document.getElementById("view-"+to)));
   window.scrollTo({top:0,behavior:"smooth"});
 }

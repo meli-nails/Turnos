@@ -1825,6 +1825,14 @@ async function submitBooking(){
    clubCta.type="button";clubCta.className="btn";clubCta.textContent="Ver mi progreso en Club Meli";
    clubCta.addEventListener("click",()=>{const codeInput=document.getElementById("clubBookingCode");if(codeInput)codeInput.value=bookingCode;go("club")});
    confirmation.appendChild(clubCta);
+   const depositCta=document.createElement("a");
+   depositCta.className="btn";
+   depositCta.textContent="Pagar seña del 30%";
+   depositCta.href=`pago.html?codigo=${encodeURIComponent(bookingCode)}&tipo=sena`;
+   depositCta.style.display="inline-flex";
+   depositCta.style.justifyContent="center";
+   depositCta.style.marginTop="10px";
+   confirmation.appendChild(depositCta);
   }
   go("confirmation");
   showToast(`Solicitud ${bookingCode} registrada. Abriendo WhatsApp…`);

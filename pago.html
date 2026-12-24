@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8eceb"><title>Pagos · Meli Nails</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Italianno&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+<style>
+:root{--rose:#c87389;--dark:#a8516a;--paper:#fffaf7;--ink:#33292b;--muted:#8d7b7c;--line:#eddddd;--green:#4f8068;--body:"DM Sans",sans-serif;--display:Manrope,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px 13px 40px;background:linear-gradient(160deg,#f6e8e7,#fffaf7 55%,#f5e9e4);color:var(--ink);font-family:var(--body)}
+.shell{width:min(100%,510px);margin:auto}.brand{text-align:center;font:54px/.85 Italianno,cursive;color:var(--dark);margin:8px 0}.brand-sub{text-align:center;font:800 9px var(--display);letter-spacing:3px;color:#806b6d;margin:10px 0 25px}
+.card{background:var(--paper);border:1px solid #efdcdc;border-radius:22px;padding:22px;box-shadow:0 18px 55px #65394412}.eyebrow{text-align:center;font:800 9px var(--display);letter-spacing:2px;text-transform:uppercase;color:var(--dark)}
+h1{font:800 25px/1.15 var(--display);letter-spacing:-.05em;text-align:center;margin:9px 0}.intro{text-align:center;color:var(--muted);font-size:12px;line-height:1.6;margin:0 auto 20px;max-width:390px}
+.field{display:grid;gap:7px;margin:13px 0}label{font-size:11px;font-weight:800;color:#705d60}
+input{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:white;padding:13px;color:var(--ink);font:500 14px var(--body);outline:none}input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #c873891c}
+button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(--rose);color:white;font:800 12px var(--display);cursor:pointer;min-height:44px}button:disabled{opacity:.55;cursor:not-allowed}
+.result{margin-top:18px}.head{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}.head h2{font:800 14px var(--display);margin:0 0 5px}.head p,.hint{font-size:10px;line-height:1.5;color:var(--muted);margin:3px 0}.total{text-align:right;white-space:nowrap}.total strong{font:800 20px var(--display);display:block}.total span{font-size:9px;color:var(--muted)}
+.payment{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:11px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.top b{font:800 12px var(--display)}.amount{font:800 20px var(--display);margin:8px 0}.badge{border-radius:999px;padding:5px 8px;font-size:9px;font-weight:800;white-space:nowrap}.pending{background:#fff4df;color:#916624}.paid{background:#eef6f0;color:var(--green)}.blocked{background:#f4efed;color:#806d6e}
+.notice{border-radius:11px;padding:10px 12px;font-size:10px;line-height:1.55;margin:12px 0}.info{background:#f6efed;color:#715e60}.success{background:#eef6f0;color:#456d56}.error{background:#fff0f1;color:#934957}
+.payform{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}.payform h2{font:800 14px var(--display);margin:0 0 5px}.payform p{font-size:10px;line-height:1.5;color:var(--muted);margin:0 0 10px}.foot{text-align:center;color:#9a8587;font-size:10px;line-height:1.6;margin:16px 0 0}[hidden]{display:none!important}
+@media(max-width:420px){body{padding:15px 10px 30px}.card{padding:18px}.brand{font-size:49px}h1{font-size:23px}}
+</style>
+</head>
+<body><main class="shell">
+<header><div class="brand">Meli Nails</div><div class="brand-sub">BEAUTY STUDIO</div></header>
+<section class="card">
+<div class="eyebrow">Pagos de tu reserva</div><h1>Consultá tu pago pendiente</h1>
+<p class="intro">Ingresá el código de tu reserva para ver únicamente los pagos correspondientes a tu turno.</p>
+<form id="lookup"><div class="field"><label for="code">Código de tu reserva</label><input id="code" maxlength="40" minlength="12" autocomplete="off" autocapitalize="characters" placeholder="Ingresá tu código" required></div><button id="lookupButton">Consultar mi reserva</button></form>
+<div id="message" class="notice info" role="status" aria-live="polite" hidden></div><section id="result" class="result" hidden></section>
+</section><p class="foot">Los pagos se registran cuando Mercado Pago confirma la operación. También podés pagar mediante transferencia o efectivo directamente con Meli.</p>
+</main>
+<script>
+(() => {
+ const cfg=window.MELI_SUPABASE_CONFIG||{},$=id=>document.getElementById(id);
+ let db=null,currentCode="",statusData=null;
+ const money=n=>"$"+Number(n||0).toLocaleString("es-AR",{maximumFractionDigits:2});
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const date=s=>s?new Intl.DateTimeFormat("es-AR",{weekday:"long",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"America/Argentina/Buenos_Aires"}).format(new Date(s)):"Fecha no disponible";
+ function msg(s,type="info"){$("message").textContent=s;$("message").className="notice "+type;$("message").hidden=!s}
+ function badge(s){return s==="recibido"?'<span class="badge paid">Pagado</span>':s==="bloqueado"?'<span class="badge blocked">Se habilita con la seña</span>':'<span class="badge pending">Pago pendiente</span>'}
+ function render(d){
+  const depositPaid=d.deposit_status==="recibido",closed=d.booking_closed===true;
+  $("result").innerHTML=`<div class="head"><div><h2>${esc(d.service||"Servicio Meli Nails")}</h2><p>${esc(date(d.booking_date))}</p><p>Código: ${esc(d.code)}</p></div><div class="total"><strong>${money(d.total_amount)}</strong><span>Total del servicio</span></div></div>
+  <article class="payment"><div class="top"><b>Seña · 30%</b>${badge(d.deposit_status)}</div><div class="amount">${money(d.deposit_amount)}</div><p class="hint">${depositPaid?"La seña ya está registrada.":"Este importe se abona para iniciar la reserva."}</p>${d.can_pay_deposit&&!closed?'<button type="button" data-kind="sena">Pagar seña</button>':""}</article>
+  <article class="payment"><div class="top"><b>Saldo restante</b>${badge(d.balance_status)}</div><div class="amount">${money(d.balance_amount)}</div><p class="hint">${depositPaid?"Podés completarlo el día del turno o después del servicio.":"El saldo se habilita cuando se acredita la seña."}</p>${d.can_pay_balance&&!closed&&Number(d.balance_amount)>0?'<button type="button" data-kind="saldo">Pagar saldo restante</button>':""}</article>
+  <div class="top"><b>Pendiente total</b><b>${money(d.remaining_amount)}</b></div>
+  ${closed?'<div class="notice error">Esta reserva está cancelada o rechazada y no admite pagos.</div>':""}
+  ${Number(d.remaining_amount)<=0?'<div class="notice success">El pago de esta reserva está completo.</div>':""}
+  ${depositPaid&&d.balance_status==="pendiente"?'<div class="notice info">La seña está acreditada y el 70% restante quedó guardado como pago pendiente.</div>':""}
+  <form id="payer" class="payform" hidden><h2>Continuar con Mercado Pago</h2><p>Mercado Pago solicita el correo electrónico de quien realiza el pago.</p><div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="tu@correo.com" required></div><button id="payButton">Abrir Mercado Pago</button></form>`;
+  $("result").hidden=false;
+  $("result").querySelectorAll("[data-kind]").forEach(btn=>btn.addEventListener("click",()=>{const f=$("payer");f.dataset.kind=btn.dataset.kind;f.hidden=false;f.scrollIntoView({behavior:"smooth",block:"center"});$("email").focus({preventScroll:true})}));
+  $("payer").addEventListener("submit",checkout);
+ }
+ async function load(code,poll=false){
+  currentCode=String(code||"").trim().toLowerCase();
+  if(!/^[a-f0-9]{12,40}$/.test(currentCode)){msg("Ingresá un código de reserva válido.","error");$("result").hidden=true;return}
+  const btn=$("lookupButton");btn.disabled=true;btn.textContent="Consultando…";msg("Buscando los pagos de tu reserva…");
+  try{
+   const {data,error}=await db.rpc("get_booking_payment_status",{p_code:currentCode});if(error)throw error;
+   statusData=data;$("code").value=data.code||currentCode;render(data);msg("Estado actualizado desde la reserva.","success");
+  }catch(e){console.warn(e);$("result").hidden=true;msg(String(e?.message||"").includes("BOOKING_NOT_FOUND")?"No encontramos esa reserva. Revisá el código.":"No pudimos consultar la reserva. Revisá el código e intentá nuevamente.","error")}
+  finally{btn.disabled=false;btn.textContent="Consultar mi reserva"}
+  if(poll&&!$("result").hidden){
+   for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,2200));const {data,error}=await db.rpc("get_booking_payment_status",{p_code:currentCode});if(!error&&data){statusData=data;render(data);if(Number(data.remaining_amount)<=0){msg("Mercado Pago confirmó el pago. Tu reserva ya figura como pagada.","success");break}}}
+  }
+ }
+ async function checkout(e){
+  e.preventDefault();const f=e.currentTarget,kind=f.dataset.kind,email=String(f.elements.email.value||"").trim(),btn=$("payButton");
+  if(!kind||!email){msg("Ingresá tu correo electrónico.","error");return}
+  btn.disabled=true;btn.textContent="Preparando pago…";msg("Conectando con Mercado Pago…");
+  try{
+   const {data,error}=await db.functions.invoke("meli-payment-checkout",{body:{code:currentCode,kind,email}});
+   if(error)throw error;if(data?.error)throw new Error(data.error);
+   if(data?.alreadyPaid){await load(currentCode);msg("Este pago ya figura como recibido.","success");return}
+   const target=new URL(String(data?.checkoutUrl||""));
+   const host=target.hostname.toLowerCase();
+   if(target.protocol!=="https:"&&target.protocol!=="http:")throw new Error("Mercado Pago devolvió un enlace inválido.");
+   if(!(host==="mercadopago.com.ar"||host.endsWith(".mercadopago.com.ar")||host==="mercadopago.com"||host.endsWith(".mercadopago.com")))throw new Error("El enlace recibido no pertenece a Mercado Pago.");
+   location.assign(target.toString());
+  }catch(err){console.error(err);msg(err?.message||"No se pudo iniciar el pago. Intentá nuevamente.","error");btn.disabled=false;btn.textContent="Abrir Mercado Pago"}
+ }
+ if(!window.supabase?.createClient||!cfg.url||!cfg.anonKey){msg("No se pudo conectar con el sistema de pagos.","error");$("lookupButton").disabled=true;return}
+ db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ $("lookup").addEventListener("submit",e=>{e.preventDefault();load($("code").value)});
+ const params=new URLSearchParams(location.search),code=params.get("codigo"),ret=params.get("resultado");
+ if(code){$("code").value=code;load(code,Boolean(ret));if(ret==="pendiente")msg("El pago está pendiente de acreditación. La reserva se actualizará automáticamente.","info");else if(ret==="rechazado")msg("El pago no se completó. Podés volver a intentarlo.","error")}
+})();
+</script></body></html>

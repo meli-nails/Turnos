@@ -26,19 +26,19 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
 <section class="card">
 <div class="eyebrow">Pagos de tu reserva</div><h1>Consultá tu pago pendiente</h1>
 <p class="intro">Ingresá el código de tu reserva para ver únicamente los pagos correspondientes a tu turno.</p>
-<form id="lookup"><div class="field"><label for="code">Código de tu reserva</label><input id="code" maxlength="40" minlength="12" autocomplete="off" autocapitalize="characters" placeholder="Ingresá tu código" required></div><button id="lookupButton">Consultar mi reserva</button></form>
+<form id="lookup"><div class="field"><label for="code">Código de tu reserva</label><input id="code" maxlength="40" minlength="11" autocomplete="off" autocapitalize="characters" placeholder="MELI-482731 o código anterior" required></div><div class="field"><label for="phone">WhatsApp usado al reservar</label><input id="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="Tu número de WhatsApp" required></div><button id="lookupButton">Consultar mi reserva</button></form>
 <div id="message" class="notice info" role="status" aria-live="polite" hidden></div><section id="result" class="result" hidden></section>
 </section><p class="foot">Los pagos se registran cuando Mercado Pago confirma la operación. También podés pagar mediante transferencia o efectivo directamente con Meli.</p>
 </main>
 <script>
 (() => {
  const cfg=window.MELI_SUPABASE_CONFIG||{},$=id=>document.getElementById(id);
- let db=null,currentCode="",statusData=null;
+ let db=null,currentCode="",currentPhone="",statusData=null;
  const money=n=>"$"+Number(n||0).toLocaleString("es-AR",{maximumFractionDigits:2});
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const date=s=>s?new Intl.DateTimeFormat("es-AR",{weekday:"long",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"America/Argentina/Buenos_Aires"}).format(new Date(s)):"Fecha no disponible";
  function msg(s,type="info"){$("message").textContent=s;$("message").className="notice "+type;$("message").hidden=!s}
- async function fetchPaymentStatus(){const {data,error}=await db.functions.invoke("meli-payment-status",{body:{code:currentCode}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
+ async function fetchPaymentStatus(){const {data,error}=await db.functions.invoke("meli-payment-status",{body:{code:currentCode,phone:currentPhone}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
  function badge(s){return s==="recibido"?'<span class="badge paid">Pagado</span>':s==="bloqueado"?'<span class="badge blocked">Se habilita con la seña</span>':'<span class="badge pending">Pago pendiente</span>'}
  function render(d){
   const depositPaid=d.deposit_status==="recibido",closed=d.booking_closed===true;
@@ -72,7 +72,7 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
   if(!kind||!email){msg("Ingresá tu correo electrónico.","error");return}
   btn.disabled=true;btn.textContent="Preparando pago…";msg("Conectando con Mercado Pago…");
   try{
-   const {data,error}=await db.functions.invoke("meli-payment-checkout",{body:{code:currentCode,kind,email}});
+   const {data,error}=await db.functions.invoke("meli-payment-checkout",{body:{code:currentCode,phone:currentPhone,kind,email}});
    if(error)throw error;if(data?.error)throw new Error(data.error);
    if(data?.alreadyPaid){await load(currentCode);msg("Este pago ya figura como recibido.","success");return}
    const target=new URL(String(data?.checkoutUrl||""));

@@ -111,35 +111,57 @@ Deno.serve(async (req: Request) => {
     }
 
     if (payment.mp_order_id) {
-      const existing = await mercadoPagoRequest(
-        `/v1/orders/${encodeURIComponent(payment.mp_order_id)}`,
-        token,
-      );
-      if (["created", "action_required"].includes(existing?.status) && existing?.checkout_url) {
-        return json({ checkoutUrl: existing.checkout_url, reused: true });
-      }
-      if (existing?.status === "processed") {
-        return json({ error: "Mercado Pago está confirmando el pago. Actualizá el estado en unos instantes." }, 409);
-      }
+      // Los IDs ORDTST pertenecen a órdenes de sandbox. No deben consultarse ni reutilizarse
+      // una vez que el secreto de Supabase fue reemplazado por el Access Token de producción.
+      if (String(payment.mp_order_id).startsWith("ORDTST")) {
+        const nextKey = crypto.randomUUID();
+        await dbRequest(
+          `payments?id=eq.${payment.id}&status=eq.pendiente`,
+          {
+            method: "PATCH",
+            headers: { Prefer: "return=minimal" },
+            body: JSON.stringify({
+              mp_order_id: null,
+              mp_checkout_url: null,
+              mp_order_status: "test_order_replaced",
+              mp_idempotency_key: nextKey,
+            }),
+          },
+        );
+        payment.mp_order_id = null;
+        payment.mp_checkout_url = null;
+        payment.mp_idempotency_key = nextKey;
+      } else {
+        const existing = await mercadoPagoRequest(
+          `/v1/orders/${encodeURIComponent(payment.mp_order_id)}`,
+          token,
+        );
+        if (["created", "action_required"].includes(existing?.status) && existing?.checkout_url) {
+          return json({ checkoutUrl: existing.checkout_url, reused: true });
+        }
+        if (existing?.status === "processed") {
+          return json({ error: "Mercado Pago está confirmando el pago. Actualizá el estado en unos instantes." }, 409);
+        }
 
-      // Una orden vencida o cancelada puede reemplazarse con una nueva clave de idempotencia.
-      const nextKey = crypto.randomUUID();
-      await dbRequest(
-        `payments?id=eq.${payment.id}&status=eq.pendiente`,
-        {
-          method: "PATCH",
-          headers: { Prefer: "return=minimal" },
-          body: JSON.stringify({
-            mp_order_id: null,
-            mp_checkout_url: null,
-            mp_order_status: existing?.status_detail || existing?.status || "replaced",
-            mp_idempotency_key: nextKey,
-          }),
-        },
-      );
-      payment.mp_order_id = null;
-      payment.mp_checkout_url = null;
-      payment.mp_idempotency_key = nextKey;
+        // Una orden vencida o cancelada puede reemplazarse con una nueva clave de idempotencia.
+        const nextKey = crypto.randomUUID();
+        await dbRequest(
+          `payments?id=eq.${payment.id}&status=eq.pendiente`,
+          {
+            method: "PATCH",
+            headers: { Prefer: "return=minimal" },
+            body: JSON.stringify({
+              mp_order_id: null,
+              mp_checkout_url: null,
+              mp_order_status: existing?.status_detail || existing?.status || "replaced",
+              mp_idempotency_key: nextKey,
+            }),
+          },
+        );
+        payment.mp_order_id = null;
+        payment.mp_checkout_url = null;
+        payment.mp_idempotency_key = nextKey;
+      }
     }
 
     const amount = Number(payment.amount).toFixed(2);
@@ -177,6 +199,7 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Mercado Pago no devolvió un enlace de pago válido." }, 502);
     }
 
+    const isTestOrder = String(order.id).startsWith("ORDTST");
     const updated = await dbRequest(
       `payments?id=eq.${payment.id}&status=eq.pendiente`,
       {
@@ -185,12 +208,18 @@ Deno.serve(async (req: Request) => {
         body: JSON.stringify({
           mp_order_id: String(order.id),
           mp_checkout_url: String(order.checkout_url),
-          mp_order_status: String(order.status || "created"),
+          mp_order_status: isTestOrder ? "created_test" : String(order.status || "created"),
         }),
       },
     );
     if (!Array.isArray(updated) || updated.length !== 1) {
       return json({ error: "La reserva cambió mientras se preparaba el pago. Actualizá el estado antes de continuar." }, 409);
+    }
+
+    if (isTestOrder) {
+      return json({
+        error: "Mercado Pago generó una orden de prueba. El Access Token guardado en Supabase no es el de Producción. Reemplazalo en Edge Function Secrets antes de volver a pagar. No se realizó ningún cobro.",
+      }, 409);
     }
 
     return json({ checkoutUrl: order.checkout_url });

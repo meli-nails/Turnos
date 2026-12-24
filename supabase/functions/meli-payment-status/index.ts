@@ -29,14 +29,24 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Método no permitido." }, 405);
   try {
     const input = await req.json().catch(() => null);
-    const code = String(input?.code || "").trim().toLowerCase();
-    if (!/^[a-f0-9]{12,40}$/.test(code)) return json({ error: "Ingresá un código de reserva válido." });
+    const rawCode = String(input?.code || "").trim();
+    const code = rawCode.toUpperCase().startsWith("MELI-") ? rawCode.toUpperCase() : rawCode.toLowerCase();
+    const phone = String(input?.phone || "").replace(/\\D/g, "");
+    if (!/^(?:MELI-\\d{6}|[a-f0-9]{12,40})$/i.test(code)) return json({ error: "Ingresá un código de reserva válido." }, 400);
+    if (phone.length < 8 || phone.length > 15) return json({ error: "Ingresá el WhatsApp usado al reservar." }, 400);
 
     const bookings = await dbRequest(
-      `bookings?public_code=eq.${encodeURIComponent(code)}&select=id,public_code,price,deposit_amount,status,service_name,design_name,starts_at&limit=1`,
+      `bookings?public_code=eq.${encodeURIComponent(code)}&select=id,client_id,public_code,price,deposit_amount,status,service_name,design_name,starts_at&limit=1`,
     );
     const booking = Array.isArray(bookings) ? bookings[0] : null;
-    if (!booking) return json({ error: "BOOKING_NOT_FOUND" });
+    if (!booking) return json({ error: "BOOKING_NOT_FOUND" }, 404);
+
+    const clients = await dbRequest(
+      `clients?id=eq.${encodeURIComponent(booking.client_id)}&phone=eq.${encodeURIComponent(phone)}&select=id&limit=1`,
+    );
+    if (!Array.isArray(clients) || clients.length !== 1) {
+      return json({ error: "No encontramos una reserva asociada a ese código y WhatsApp." }, 404);
+    }
 
     const rows = await dbRequest(
       `payments?booking_id=eq.${booking.id}&kind=in.(sena,saldo)&select=id,kind,amount,status,paid_at&order=created_at.asc`,

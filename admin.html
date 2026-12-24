@@ -42,7 +42,7 @@ img.mn-image-error{opacity:1;filter:none;animation:none}
 <script>
 const CONFIG=window.MELI_SUPABASE_CONFIG||{};
 const CONFIG_OK=/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(String(CONFIG.url||'').trim())&&String(CONFIG.anonKey||'').trim().length>20;
-let db=null,currentUser=null,isAdmin=false,activeTab='dashboard',allBookings=[],allDesigns=[],allServices=[],allTimeBlocks=[],allClubVisits=[],allClubRewards=[],toastTimer=null;
+let db=null,currentUser=null,isAdmin=false,activeTab='dashboard',allBookings=[],allPayments=[],allDesigns=[],allServices=[],allTimeBlocks=[],allClubVisits=[],allClubRewards=[],toastTimer=null;
 const $=id=>document.getElementById(id);
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const money=value=>'$'+Number(value||0).toLocaleString('es-AR');
@@ -76,6 +76,7 @@ async function loadAll(){
  setConnection('Cargando','Consultando reservas, diseños, servicios y horarios.');
  const queries=[
   {key:'bookings',label:'Reservas',run:()=>db.from('bookings').select('*,clients(full_name,phone)').order('starts_at',{ascending:false})},
+  {key:'payments',label:'Pagos',run:()=>db.from('payments').select('*').order('created_at',{ascending:false})},
   {key:'designs',label:'Diseños',run:()=>db.from('designs').select('*').order('created_at',{ascending:false})},
   {key:'services',label:'Servicios',run:()=>db.from('services').select('*').order('sort_order',{ascending:true})},
   {key:'time_blocks',label:'Horarios bloqueados',run:()=>db.from('time_blocks').select('*').order('starts_at',{ascending:true})},
@@ -106,7 +107,8 @@ async function loadAll(){
      const optionName=[...names,...(row.design_name?[row.design_name]:[])].filter(Boolean).join(' + ')||row.service_name||'Opción sin nombre';
      return {...row,client_name:row.client_name||client?.full_name||'Cliente',client_phone:client?.phone||row.client_phone||'',option_name:optionName,client_note:row.client_notes||''};
     });
-   }else if(result.key==='designs')allDesigns=rows;
+   }else if(result.key==='payments')allPayments=rows;
+   else if(result.key==='designs')allDesigns=rows;
    else if(result.key==='services')allServices=rows;
    else if(result.key==='time_blocks')allTimeBlocks=rows;
     else if(result.key==='club_visits')allClubVisits=rows;
@@ -175,20 +177,39 @@ function renderDashboard(){
 }
 function whatsappNumber(phone){const digits=String(phone||'').replace(/\D/g,'');if(!digits)return '';if(digits.startsWith('549'))return digits;if(digits.startsWith('54'))return '549'+digits.slice(2).replace(/^0+/,'');return '549'+digits.replace(/^0+/,'').replace(/^(\d{2,4})15/,'$1')}
 function whatsappBookingUrl(b){const number=whatsappNumber(b.client_phone);if(!number)return '';const date=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(b.starts_at));const body=b.status==='confirmed'?`Hola ${b.client_name}, te confirmamos tu turno en Meli Nails para el ${date}. Opción: ${b.option_name}. Total: ${money(b.price)}. ¡Te esperamos! 💅`:b.status==='rejected'?`Hola ${b.client_name}, lamentablemente no podremos confirmar ese horario. Podemos ayudarte a buscar otra fecha. 💗`:`Hola ${b.client_name}, te escribimos de Meli Nails por tu solicitud de turno para el ${date}. 💗`;return `https://wa.me/${number}?text=${encodeURIComponent(body)}`}
+function paymentStatusText(payment){
+ return !payment?'Sin registrar':payment.status==='recibido'?'Pagado':'Pendiente';
+}
 function renderBookings(){
  const filter=$('bookingFilter').value;
  const list=allBookings.filter(b=>filter==='archived'?Boolean(b.archived_at):!b.archived_at&&(filter==='all'||b.status===filter));
- $('bookingsTable').innerHTML=list.length?`<table><thead><tr><th>Cliente</th><th>Servicio / diseño</th><th>Fecha y hora</th><th>Total / seña</th><th>Gestión</th></tr></thead><tbody>${list.map(b=>{
+ $('bookingsTable').innerHTML=list.length?`<table><thead><tr><th>Cliente</th><th>Servicio / diseño</th><th>Fecha y hora</th><th>Total</th><th>Pagos</th><th>Gestión</th></tr></thead><tbody>${list.map(b=>{
   const wa=whatsappBookingUrl(b),archived=Boolean(b.archived_at);
   const opts=[['confirmed','Confirmado'],['rejected','Rechazado'],['completed','Uñas confirmadas']];
-  const actions=archived
-   ? `<div class="actions" style="margin-top:7px"><button class="btn secondary small" type="button" onclick="restoreArchivedBooking('${escapeHTML(b.id)}')">↶ Restaurar</button></div>`
-   : `<div class="actions" style="margin-top:7px">${b.status==='pending'?`<button class="btn small" onclick="changeBookingStatus('${escapeHTML(b.id)}','confirmed')">Confirmar</button><button class="btn danger small" onclick="changeBookingStatus('${escapeHTML(b.id)}','rejected')">Rechazar</button>`:''}${b.status==='rejected'?`<button class="icon-action" type="button" title="Archivar turno rechazado" aria-label="Archivar turno rechazado" onclick="archiveRejectedBooking('${escapeHTML(b.id)}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button>`:''}${wa?`<a class="btn secondary small" href="${escapeHTML(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:''}</div>`;
-  const management=archived?`<span class="status rejected">Archivado</span>${actions}`:`<select class="status-select" aria-label="Cambiar estado" onchange="updateBookingStatus('${escapeHTML(b.id)}',this.value)"><option value="" disabled ${!opts.some(([v])=>v===b.status)?'selected':''}>Cambiar estado</option>${opts.map(([v,l])=>`<option value="${v}" ${b.status===v?'selected':''}>${l}</option>`).join('')}</select>${actions}`;
-  return `<tr><td><span class="primary-cell">${escapeHTML(b.client_name)}</span><span class="sub-cell">${escapeHTML(b.client_phone||'Sin teléfono')}</span>${b.client_note?`<span class="sub-cell">Nota: ${escapeHTML(b.client_note)}</span>`:''}<span class="status ${escapeHTML(b.status)}">${statusLabel(b.status)}</span></td><td><span class="primary-cell">${escapeHTML(b.option_name)}</span><span class="sub-cell">${escapeHTML(b.location||'En el espacio de Meli')}</span>${Array.isArray(b.extras)&&b.extras.length?`<span class="sub-cell">Extras: ${escapeHTML(b.extras.map(x=>x.name).join(', '))}</span>`:''}<span class="sub-cell">Código: ${escapeHTML(b.public_code||'—')}</span></td><td>${dateLabel(b.starts_at)}<span class="sub-cell">Duración: ${Number(b.duration_min||0)} min</span></td><td><span class="primary-cell">${money(b.price)}</span>${Number(b.club_discount_amount||0)>0?`<span class="sub-cell">Club Meli: -${money(b.club_discount_amount)}</span>`:""}<span class="sub-cell">Seña: ${money(b.deposit_amount)}</span></td><td>${management}</td></tr>`;
+  const actions=archived?`<div class="actions" style="margin-top:7px"><button class="btn secondary small" type="button" onclick="restoreArchivedBooking('${escapeHTML(b.id)}')">↶ Restaurar</button></div>`:
+   `<div class="actions" style="margin-top:7px">${b.status==='pending'?`<button class="btn small" onclick="changeBookingStatus('${escapeHTML(b.id)}','confirmed')">Confirmar</button><button class="btn danger small" onclick="changeBookingStatus('${escapeHTML(b.id)}','rejected')">Rechazar</button>`:''}${b.status==='rejected'?`<button class="icon-action" type="button" title="Archivar turno rechazado" aria-label="Archivar turno rechazado" onclick="archiveRejectedBooking('${escapeHTML(b.id)}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button>`:''}${wa?`<a class="btn secondary small" href="${escapeHTML(wa)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:''}</div>`;
+  const management=archived?`<span class="status rejected">Archivado</span>${actions}`:`<select class="status-select" aria-label="Cambiar estado" onchange="updateBookingStatus('${escapeHTML(b.id)}',this.value)"><option value="" disabled ${!opts.some(([v])=>v===b.status)?'selected':''}>Cambiar estado</option>${opts.map(([v,l])=>`<option value="${v}" ${v===b.status?'selected':''}>${l}</option>`).join('')}</select>${actions}`;
+  const rows=allPayments.filter(p=>p.booking_id===b.id), deposit=rows.find(p=>p.kind==='sena'), balance=rows.find(p=>p.kind==='saldo');
+  const paymentCell=`<div><span class="primary-cell">Seña: ${money(deposit?.amount??b.deposit_amount)}</span><span class="sub-cell">${paymentStatusText(deposit)}</span>${deposit?.status==='pendiente'?`<button class="btn secondary small" type="button" style="margin-top:5px" onclick="markPaymentManually('${escapeHTML(deposit.id)}')">Registrar seña</button>`:''}</div>${balance?`<div style="margin-top:9px"><span class="primary-cell">Saldo: ${money(balance.amount)}</span><span class="sub-cell">${paymentStatusText(balance)}</span>${balance.status==='pendiente'?`<button class="btn secondary small" type="button" style="margin-top:5px" onclick="markPaymentManually('${escapeHTML(balance.id)}')">Registrar saldo</button>`:''}</div>`:`<span class="sub-cell" style="margin-top:8px">Saldo disponible al acreditarse la seña.</span>`}`;
+  return `<tr><td><span class="primary-cell">${escapeHTML(b.client_name)}</span><span class="sub-cell">${escapeHTML(b.client_phone||'Sin teléfono')}</span>${b.client_note?`<span class="sub-cell">Nota: ${escapeHTML(b.client_note)}</span>`:''}<span class="status ${escapeHTML(b.status)}">${statusLabel(b.status)}</span></td><td><span class="primary-cell">${escapeHTML(b.option_name)}</span><span class="sub-cell">${escapeHTML(b.location||'En el espacio de Meli')}</span>${Array.isArray(b.extras)&&b.extras.length?`<span class="sub-cell">Extras: ${escapeHTML(b.extras.map(x=>x.name).join(', '))}</span>`:''}<span class="sub-cell">Código: ${escapeHTML(b.public_code||'—')}</span></td><td>${dateLabel(b.starts_at)}<span class="sub-cell">Duración: ${Number(b.duration_min||0)} min</span></td><td><span class="primary-cell">${money(b.price)}</span>${Number(b.club_discount_amount||0)>0?`<span class="sub-cell">Club Meli: -${money(b.club_discount_amount)}</span>`:''}</td><td>${paymentCell}</td><td>${management}</td></tr>`;
  }).join('')}</tbody></table>`:'<div class="empty"><b>No hay turnos para mostrar</b>Cuando haya solicitudes en esta categoría, aparecerán aquí.</div>';
 }
 $('bookingFilter').addEventListener('change',renderBookings);
+async function markPaymentManually(paymentId){
+ const payment=allPayments.find(item=>item.id===paymentId);
+ if(!payment||payment.status!=='pendiente')return;
+ const chosen=prompt('¿Cómo recibió Meli este pago? Escribí: efectivo o transferencia.','transferencia');
+ if(chosen===null)return;
+ const method=String(chosen).trim().toLowerCase();
+ if(!['efectivo','transferencia'].includes(method)){toast('Método no válido. Usá efectivo o transferencia.');return;}
+ if(!confirm('¿Confirmás que Meli recibió '+money(payment.amount)+' por '+method+'?'))return;
+ const {data,error}=await db.from('payments')
+  .update({status:'recibido',method,paid_at:new Date().toISOString(),note:'Registrado manualmente por Meli.'})
+  .eq('id',paymentId).eq('status','pendiente').select('id').maybeSingle();
+ if(error){toast('No se pudo registrar el pago: '+error.message);return;}
+ if(!data){toast('El pago ya fue actualizado. Revisá el estado.');await loadAll();return;}
+ await loadAll();toast('Pago manual registrado. El saldo restante se actualizó.');
+}
 async function updateBookingStatus(id,status){
  if(!['confirmed','rejected','completed'].includes(status))return;
   if(status==='completed'){

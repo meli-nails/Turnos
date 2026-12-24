@@ -88,5 +88,6 @@ begin
 end;
 $function$;
 revoke all on function public.get_booking_payment_status(text) from public;
-grant execute on function public.get_booking_payment_status(text) to anon, authenticated;
+-- La consulta pública se realiza mediante la Edge Function meli-payment-status.
+revoke all on function public.get_booking_payment_status(text) from public, anon, authenticated;
 comment on function public.get_booking_payment_status(text) is 'Consulta pública mínima de pagos autorizada por código de reserva; no expone datos personales.';

@@ -64,12 +64,10 @@ Deno.serve(async (req: Request) => {
     const input = await req.json().catch(() => null);
     const rawCode = String(input?.code || "").trim();
     const code = rawCode.toUpperCase().startsWith("MELI-") ? rawCode.toUpperCase() : rawCode.toLowerCase();
-    const phone = String(input?.phone || "").replace(/\D/g, "");
     const kind = String(input?.kind || "");
     const email = String(input?.email || "").trim().toLowerCase();
 
     if (!/^(?:MELI-\d{4,6}|[a-f0-9]{12,40})$/i.test(code)) return json({ error: "Ingresá un código de reserva válido." }, 400);
-    if (phone.length < 8 || phone.length > 15) return json({ error: "Ingresá el WhatsApp usado al reservar." }, 400);
     if (kind !== "sena" && kind !== "saldo") return json({ error: "Tipo de pago inválido." }, 400);
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ error: "Ingresá un correo electrónico válido." }, 400);
@@ -81,12 +79,6 @@ Deno.serve(async (req: Request) => {
     const booking = Array.isArray(bookingRows) ? bookingRows[0] : null;
     if (!booking) return json({ error: "No encontramos esa reserva. Revisá los datos." }, 404);
 
-    const clients = await dbRequest(
-      `clients?id=eq.${encodeURIComponent(booking.client_id)}&phone=eq.${encodeURIComponent(phone)}&select=id&limit=1`,
-    );
-    if (!Array.isArray(clients) || clients.length !== 1) {
-      return json({ error: "No encontramos una reserva asociada a ese código y WhatsApp." }, 404);
-    }
     if (["cancelled", "rejected", "no_show"].includes(booking.status)) {
       return json({ error: "Esta reserva ya no admite pagos." }, 409);
     }

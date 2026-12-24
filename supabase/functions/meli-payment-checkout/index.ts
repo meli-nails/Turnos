@@ -64,11 +64,11 @@ Deno.serve(async (req: Request) => {
     const input = await req.json().catch(() => null);
     const rawCode = String(input?.code || "").trim();
     const code = rawCode.toUpperCase().startsWith("MELI-") ? rawCode.toUpperCase() : rawCode.toLowerCase();
-    const phone = String(input?.phone || "").replace(/\\D/g, "");
+    const phone = String(input?.phone || "").replace(/\D/g, "");
     const kind = String(input?.kind || "");
     const email = String(input?.email || "").trim().toLowerCase();
 
-    if (!/^(?:MELI-\\d{6}|[a-f0-9]{12,40})$/i.test(code)) return json({ error: "Ingresá un código de reserva válido." }, 400);
+    if (!/^(?:MELI-\d{6}|[a-f0-9]{12,40})$/i.test(code)) return json({ error: "Ingresá un código de reserva válido." }, 400);
     if (phone.length < 8 || phone.length > 15) return json({ error: "Ingresá el WhatsApp usado al reservar." }, 400);
     if (kind !== "sena" && kind !== "saldo") return json({ error: "Tipo de pago inválido." }, 400);
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

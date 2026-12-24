@@ -38,6 +38,7 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const date=s=>s?new Intl.DateTimeFormat("es-AR",{weekday:"long",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"America/Argentina/Buenos_Aires"}).format(new Date(s)):"Fecha no disponible";
  function msg(s,type="info"){$("message").textContent=s;$("message").className="notice "+type;$("message").hidden=!s}
+ async function fetchPaymentStatus(){const {data,error}=await db.functions.invoke("meli-payment-status",{body:{code:currentCode}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
  function badge(s){return s==="recibido"?'<span class="badge paid">Pagado</span>':s==="bloqueado"?'<span class="badge blocked">Se habilita con la seña</span>':'<span class="badge pending">Pago pendiente</span>'}
  function render(d){
   const depositPaid=d.deposit_status==="recibido",closed=d.booking_closed===true;
@@ -58,12 +59,12 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
   if(!/^[a-f0-9]{12,40}$/.test(currentCode)){msg("Ingresá un código de reserva válido.","error");$("result").hidden=true;return}
   const btn=$("lookupButton");btn.disabled=true;btn.textContent="Consultando…";msg("Buscando los pagos de tu reserva…");
   try{
-   const {data,error}=await db.rpc("get_booking_payment_status",{p_code:currentCode});if(error)throw error;
+   const data=await fetchPaymentStatus();
    statusData=data;$("code").value=data.code||currentCode;render(data);msg("Estado actualizado desde la reserva.","success");
   }catch(e){console.warn(e);$("result").hidden=true;msg(String(e?.message||"").includes("BOOKING_NOT_FOUND")?"No encontramos esa reserva. Revisá el código.":"No pudimos consultar la reserva. Revisá el código e intentá nuevamente.","error")}
   finally{btn.disabled=false;btn.textContent="Consultar mi reserva"}
   if(poll&&!$("result").hidden){
-   for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,2200));const {data,error}=await db.rpc("get_booking_payment_status",{p_code:currentCode});if(!error&&data){statusData=data;render(data);if(Number(data.remaining_amount)<=0){msg("Mercado Pago confirmó el pago. Tu reserva ya figura como pagada.","success");break}}}
+   for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,2200));let data=null;try{data=await fetchPaymentStatus()}catch{}if(data){statusData=data;render(data);if(Number(data.remaining_amount)<=0){msg("Mercado Pago confirmó el pago. Tu reserva ya figura como pagada.","success");break}}}
   }
  }
  async function checkout(e){

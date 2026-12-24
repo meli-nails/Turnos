@@ -178,7 +178,7 @@ function renderDashboard(){
 function whatsappNumber(phone){const digits=String(phone||'').replace(/\D/g,'');if(!digits)return '';if(digits.startsWith('549'))return digits;if(digits.startsWith('54'))return '549'+digits.slice(2).replace(/^0+/,'');return '549'+digits.replace(/^0+/,'').replace(/^(\d{2,4})15/,'$1')}
 function whatsappBookingUrl(b){const number=whatsappNumber(b.client_phone);if(!number)return '';const date=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(b.starts_at));const body=b.status==='confirmed'?`Hola ${b.client_name}, te confirmamos tu turno en Meli Nails para el ${date}. Opción: ${b.option_name}. Total: ${money(b.price)}. ¡Te esperamos! 💅`:b.status==='rejected'?`Hola ${b.client_name}, lamentablemente no podremos confirmar ese horario. Podemos ayudarte a buscar otra fecha. 💗`:`Hola ${b.client_name}, te escribimos de Meli Nails por tu solicitud de turno para el ${date}. 💗`;return `https://wa.me/${number}?text=${encodeURIComponent(body)}`}
 function paymentStatusText(payment){
- return !payment?'Sin registrar':payment.status==='recibido'?'Pagado':'Pendiente';
+ return !payment?'Sin registrar':payment.status==='recibido'?'Pago completado':'Pago pendiente';
 }
 function renderBookings(){
  const filter=$('bookingFilter').value;

@@ -54,9 +54,12 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
   $("result").querySelectorAll("[data-kind]").forEach(btn=>btn.addEventListener("click",()=>{const f=$("payer");f.dataset.kind=btn.dataset.kind;f.hidden=false;f.scrollIntoView({behavior:"smooth",block:"center"});$("email").focus({preventScroll:true})}));
   $("payer").addEventListener("submit",checkout);
  }
- async function load(code,poll=false){
-  currentCode=String(code||"").trim().toLowerCase();
-  if(!/^[a-f0-9]{12,40}$/.test(currentCode)){msg("Ingresá un código de reserva válido.","error");$("result").hidden=true;return}
+ async function load(code,phone,poll=false){
+  const rawCode=String(code||"").trim();
+  currentCode=rawCode.toUpperCase().startsWith("MELI-")?rawCode.toUpperCase():rawCode.toLowerCase();
+  currentPhone=String(phone||"").replace(/\D/g,"");
+  if(!/^(?:MELI-\d{6}|[a-f0-9]{12,40})$/i.test(currentCode)){msg("Ingresá un código de reserva válido.","error");$("result").hidden=true;return}
+  if(currentPhone.length<8||currentPhone.length>15){msg("Ingresá el WhatsApp usado al reservar.","error");$("result").hidden=true;return}
   const btn=$("lookupButton");btn.disabled=true;btn.textContent="Consultando…";msg("Buscando los pagos de tu reserva…");
   try{
    const data=await fetchPaymentStatus();
@@ -74,7 +77,7 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
   try{
    const {data,error}=await db.functions.invoke("meli-payment-checkout",{body:{code:currentCode,phone:currentPhone,kind,email}});
    if(error)throw error;if(data?.error)throw new Error(data.error);
-   if(data?.alreadyPaid){await load(currentCode);msg("Este pago ya figura como recibido.","success");return}
+   if(data?.alreadyPaid){await load(currentCode,currentPhone);msg("Este pago ya figura como recibido.","success");return}
    const target=new URL(String(data?.checkoutUrl||""));
    const host=target.hostname.toLowerCase();
    if(target.protocol!=="https:"&&target.protocol!=="http:")throw new Error("Mercado Pago devolvió un enlace inválido.");
@@ -84,8 +87,8 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
  }
  if(!window.supabase?.createClient||!cfg.url||!cfg.anonKey){msg("No se pudo conectar con el sistema de pagos.","error");$("lookupButton").disabled=true;return}
  db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
- $("lookup").addEventListener("submit",e=>{e.preventDefault();load($("code").value)});
+ $("lookup").addEventListener("submit",e=>{e.preventDefault();load($("code").value,$("phone").value)});
  const params=new URLSearchParams(location.search),code=params.get("codigo"),ret=params.get("resultado");
- if(code){$("code").value=code;load(code,Boolean(ret));if(ret==="pendiente")msg("El pago está pendiente de acreditación. La reserva se actualizará automáticamente.","info");else if(ret==="rechazado")msg("El pago no se completó. Podés volver a intentarlo.","error")}
+ if(code){$("code").value=code;if(ret==="pendiente")msg("El pago está pendiente de acreditación. Ingresá también tu WhatsApp para actualizar el estado.","info");else if(ret==="rechazado")msg("El pago no se completó. Ingresá tu WhatsApp para volver a consultar.","error")}
 })();
 </script></body></html>

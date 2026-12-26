@@ -53,6 +53,40 @@ async function mercadoPagoRequest(path: string, token: string, init: RequestInit
   return data;
 }
 
+async function hmacHex(secret: string, value: string) {
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(signature)).map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function consumeLookupRateLimit(phone: string, req: Request) {
+  const url = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !serviceKey) throw new Error("Supabase server configuration is incomplete.");
+  const forwarded = req.headers.get("cf-connecting-ip")
+    || req.headers.get("x-real-ip")
+    || req.headers.get("x-forwarded-for")?.split(",")[0].trim()
+    || "";
+  const phoneKey = await hmacHex(serviceKey, `phone:${phone}`);
+  const ipKey = forwarded ? await hmacHex(serviceKey, `ip:${forwarded}`) : null;
+  const response = await fetch(`${url}/rest/v1/rpc/consume_payment_lookup_attempt`, {
+    method: "POST",
+    headers: {
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_phone_key: phoneKey, p_ip_key: ipKey }),
+  });
+  if (!response.ok) {
+    console.error("Payment lookup rate-limit check failed.", response.status);
+    throw new Error("No se pudo validar la consulta.");
+  }
+  return await response.json() === true;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "Método no permitido." }, 405);
@@ -64,10 +98,18 @@ Deno.serve(async (req: Request) => {
     const input = await req.json().catch(() => null);
     const rawCode = String(input?.code || "").trim();
     const code = rawCode.toUpperCase().startsWith("MELI-") ? rawCode.toUpperCase() : rawCode.toLowerCase();
+    const phone = String(input?.phone || "").replace(/\D/g, "");
     const kind = String(input?.kind || "");
     const email = String(input?.email || "").trim().toLowerCase();
 
-    if (!/^(?:MELI-\d{4,6}|[a-f0-9]{12,40})$/i.test(code)) return json({ error: "Ingresá un código de reserva válido." }, 400);
+    if (!/^(?:MELI-\d{4,6}|[a-f0-9]{12,40})$/i.test(code) || phone.length < 8 || phone.length > 15) {
+      return json({ error: "Ingresá el código y el teléfono usados al reservar." }, 400);
+    }
+    if (!await consumeLookupRateLimit(phone, req)) {
+      return new Response(JSON.stringify({ error: "Demasiados intentos. Esperá 15 minutos antes de volver a consultar." }), {
+        status: 429, headers: { ...CORS, "Retry-After": "900" },
+      });
+    }
     if (kind !== "sena" && kind !== "saldo") return json({ error: "Tipo de pago inválido." }, 400);
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ error: "Ingresá un correo electrónico válido." }, 400);
@@ -77,7 +119,14 @@ Deno.serve(async (req: Request) => {
       `bookings?public_code=eq.${encodeURIComponent(code)}&select=id,client_id,public_code,price,deposit_amount,status,service_name,design_name&limit=1`,
     );
     const booking = Array.isArray(bookingRows) ? bookingRows[0] : null;
-    if (!booking) return json({ error: "No encontramos esa reserva. Revisá los datos." }, 404);
+    if (!booking) return json({ error: "No encontramos una reserva con esos datos. Revisá el código y el teléfono." }, 404);
+
+    const matchingClients = await dbRequest(
+      `clients?id=eq.${booking.client_id}&phone=eq.${encodeURIComponent(phone)}&select=id&limit=1`,
+    );
+    if (!Array.isArray(matchingClients) || matchingClients.length !== 1) {
+      return json({ error: "No encontramos una reserva con esos datos. Revisá el código y el teléfono." }, 404);
+    }
 
     if (["cancelled", "rejected", "no_show"].includes(booking.status)) {
       return json({ error: "Esta reserva ya no admite pagos." }, 409);

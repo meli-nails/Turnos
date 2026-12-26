@@ -63,7 +63,7 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
   try{
    const data=await fetchPaymentStatus();
    statusData=data;$("code").value=data.code||currentCode;render(data);msg("Estado actualizado desde la reserva.","success");
-  }catch(e){console.warn(e);$("result").hidden=true;msg(String(e?.message||"").includes("BOOKING_NOT_FOUND")?"No encontramos esa reserva. Revisá el código.":"No pudimos consultar la reserva. Revisá el código e intentá nuevamente.","error")}
+  }catch(e){console.warn(e);$("result").hidden=true;msg("No encontramos una reserva con esos datos o no pudimos completar la consulta. Revisá el código y el teléfono e intentá nuevamente.","error")}
   finally{btn.disabled=false;btn.textContent="Consultar mi reserva"}
   if(poll&&!$("result").hidden){
    for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,2200));let data=null;try{data=await fetchPaymentStatus()}catch{}if(data){statusData=data;render(data);if(Number(data.remaining_amount)<=0){msg("Mercado Pago confirmó el pago. Tu reserva ya figura como pagada.","success");break}}}
@@ -74,9 +74,9 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
   if(!kind||!email){msg("Ingresá tu correo electrónico.","error");return}
   btn.disabled=true;btn.textContent="Preparando pago…";msg("Conectando con Mercado Pago…");
   try{
-   const {data,error}=await db.functions.invoke("meli-payment-checkout",{body:{code:currentCode,kind,email}});
+   const {data,error}=await db.functions.invoke("meli-payment-checkout",{body:{code:currentCode,phone:currentPhone,kind,email}});
    if(error)throw error;if(data?.error)throw new Error(data.error);
-   if(data?.alreadyPaid){await load(currentCode);msg("Este pago ya figura como recibido.","success");return}
+   if(data?.alreadyPaid){await load(currentCode,currentPhone);msg("Este pago ya figura como recibido.","success");return}
    const target=new URL(String(data?.checkoutUrl||""));
    const host=target.hostname.toLowerCase();
    if(target.protocol!=="https:"&&target.protocol!=="http:")throw new Error("Mercado Pago devolvió un enlace inválido.");
@@ -86,8 +86,8 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
  }
  if(!window.supabase?.createClient||!cfg.url||!cfg.anonKey){msg("No se pudo conectar con el sistema de pagos.","error");$("lookupButton").disabled=true;return}
  db=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
- $("lookup").addEventListener("submit",e=>{e.preventDefault();load($("code").value)});
+ $("lookup").addEventListener("submit",e=>{e.preventDefault();load($("code").value,$("phone").value)});
  const params=new URLSearchParams(location.search),code=params.get("codigo"),ret=params.get("resultado");
- if(code){$("code").value=code;if(ret==="pendiente")msg("El pago está pendiente de acreditación. Consultá nuevamente en unos instantes para actualizar el estado.","info");else if(ret==="rechazado")msg("El pago no se completó. Podés volver a consultar e intentar nuevamente.","error")}
+ if(code){$("code").value=code;if(ret==="pendiente")msg("El pago está pendiente de acreditación. Ingresá también el teléfono usado al reservar para actualizar el estado.","info");else if(ret==="rechazado")msg("El pago no se completó. Ingresá también el teléfono usado al reservar para volver a consultar.","error")}
 })();
 </script></body></html>

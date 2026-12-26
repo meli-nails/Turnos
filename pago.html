@@ -25,20 +25,20 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
 <header><div class="brand">Meli Nails</div><div class="brand-sub">BEAUTY STUDIO</div></header>
 <section class="card">
 <div class="eyebrow">Pagos de tu reserva</div><h1>Consultá tu pago pendiente</h1>
-<p class="intro">Ingresá el código de tu reserva para ver únicamente los pagos correspondientes a tu turno.</p>
-<form id="lookup"><div class="field"><label for="code">Código de tu reserva</label><input id="code" maxlength="40" minlength="9" autocomplete="off" autocapitalize="characters" placeholder="MELI-4827 o código anterior" required></div><button id="lookupButton">Consultar mi reserva</button></form>
+<p class="intro">Ingresá el código y el teléfono que utilizaste al reservar. Ambos datos deben coincidir para consultar o pagar tu turno.</p>
+<form id="lookup"><div class="field"><label for="code">Código de tu reserva</label><input id="code" maxlength="40" minlength="9" autocomplete="off" autocapitalize="characters" placeholder="MELI-4827 o código anterior" required></div><div class="field"><label for="phone">Número de teléfono usado al reservar</label><input id="phone" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="381 555 1234" required></div><button id="lookupButton">Consultar mi reserva</button></form>
 <div id="message" class="notice info" role="status" aria-live="polite" hidden></div><section id="result" class="result" hidden></section>
 </section><p class="foot">Los pagos se registran cuando Mercado Pago confirma la operación. También podés pagar mediante transferencia o efectivo directamente con Meli.</p>
 </main>
 <script>
 (() => {
  const cfg=window.MELI_SUPABASE_CONFIG||{},$=id=>document.getElementById(id);
- let db=null,currentCode="",statusData=null;
+ let db=null,currentCode="",currentPhone="",statusData=null;
  const money=n=>"$"+Number(n||0).toLocaleString("es-AR",{maximumFractionDigits:2});
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const date=s=>s?new Intl.DateTimeFormat("es-AR",{weekday:"long",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"America/Argentina/Buenos_Aires"}).format(new Date(s)):"Fecha no disponible";
  function msg(s,type="info"){$("message").textContent=s;$("message").className="notice "+type;$("message").hidden=!s}
- async function fetchPaymentStatus(){const {data,error}=await db.functions.invoke("meli-payment-status",{body:{code:currentCode}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
+ async function fetchPaymentStatus(){const {data,error}=await db.functions.invoke("meli-payment-status",{body:{code:currentCode,phone:currentPhone}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
  function badge(s){return s==="recibido"?'<span class="badge paid">Pagado</span>':s==="bloqueado"?'<span class="badge blocked">Se habilita con la seña</span>':'<span class="badge pending">Pago pendiente</span>'}
  function render(d){
   const depositPaid=d.deposit_status==="recibido",closed=d.booking_closed===true;
@@ -54,10 +54,11 @@ button{width:100%;border:0;border-radius:999px;padding:13px 17px;background:var(
   $("result").querySelectorAll("[data-kind]").forEach(btn=>btn.addEventListener("click",()=>{const f=$("payer");f.dataset.kind=btn.dataset.kind;f.hidden=false;f.scrollIntoView({behavior:"smooth",block:"center"});$("email").focus({preventScroll:true})}));
   $("payer").addEventListener("submit",checkout);
  }
- async function load(code,poll=false){
+ async function load(code,phone,poll=false){
   const rawCode=String(code||"").trim();
   currentCode=rawCode.toUpperCase().startsWith("MELI-")?rawCode.toUpperCase():rawCode.toLowerCase();
-  if(!/^(?:MELI-\d{4,6}|[a-f0-9]{12,40})$/i.test(currentCode)){msg("Ingresá un código de reserva válido.","error");$("result").hidden=true;return}
+  currentPhone=String(phone||"").replace(/\D/g,"");
+  if(!/^(?:MELI-\d{4,6}|[a-f0-9]{12,40})$/i.test(currentCode)||currentPhone.length<8||currentPhone.length>15){msg("Ingresá un código y un teléfono válidos.","error");$("result").hidden=true;return}
   const btn=$("lookupButton");btn.disabled=true;btn.textContent="Consultando…";msg("Buscando los pagos de tu reserva…");
   try{
    const data=await fetchPaymentStatus();
